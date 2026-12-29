@@ -6,12 +6,8 @@ disable-model-invocation: true
 
 # 将工作编排为可验证单元
 
-把工作排序为一系列小单元，每个以可检查 state 结束，当前单元 green 之前不要前进。
+把工作拆成小单元，每个单元都以可检查的状态结束。当前单元通过检查后再继续。
 
-**原因：** 在造成 break 的单元处捕获 break，定位成本低。批次后再捕获则已被埋没，且你已在 broken base 上继续构建。把同样单元编排成审查者可 replay 的交付，把「相信我」变成「看它变红，再变绿」。
+在批量修改、迁移或一系列相似编辑中，每个单元都按这个顺序进行：确认当前状态正常，做一项修改，运行检查，然后继续。即使编辑工具能自动完成修改，也要逐项检查。
 
-**执行。** 在 sweep、migration 或任何相似编辑 run 中，开始下一个前先验证每个变更。每个单元是 before/after bracket：known-good state、一次变更、跑 check、再 proceed。先 rebase 到 clean trunk，使每次 check 针对真实 baseline。当 lever 做编辑时，per-unit check 几乎免费。仍要跑。
-
-**交付。** 按能证明工作的顺序 stack commit 和 PR。canonical 形状是先 failing test，再 fix 在上。其他 story order 可以是 reshape 前的 subtraction、treatment 前的 baseline capture、feature 前的 scaffold。每个 commit 独立落地，序列读起来像论证。
-
-与 **prove-it-works** principle skill（让每次 check 真实）和 **build-the-lever** principle skill（让 per-unit check 便宜）形成 sequencing 互补。
+按能证明工作的顺序交付：先提交失败的测试，再提交修复。先做删减，再调整结构；先记录基线，再做处理。每个提交单独落地。

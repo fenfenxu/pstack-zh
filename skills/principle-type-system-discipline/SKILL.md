@@ -6,8 +6,10 @@ disable-model-invocation: true
 
 # 类型系统纪律
 
-让编译器拒绝不可能的状态、对不上的原始类型，以及没处理的变体。优先把错误和特例定义成不存在，而不是不断加处理分支。TypeScript 的具体写法见 `typescript-best-practices` skill。
+让编译器拒绝不可能的状态、含义不匹配的原始类型和未处理的变体。
 
-- **给语义不同的原始类型各自的类型。** `UserId` 和 `OrderId` 底下都是字符串，但不该能互换。各自给一个类型，比如 TypeScript 里的 branded intersection，或者其他语言里的 newtype。创建时校验一次，之后信任这个类型。如果两个参数是同一种原始类型、意思却不同，就给它们各自的类型。
-- **外部数据在解析之前没有类型。** RPC 载荷、JSON、IPC 消息、CLI 参数、配置文件、环境变量、数据库行。每个边界都要有一个解析函数，把没有结构的输入变成带类型的模型。校验放在哪，看 **boundary-discipline** 原则 skill。
-- **类型从权威的 schema 派生。** protocol buffer、OpenAPI spec、GraphQL schema、数据库 migration、design-token 文件，或其他文件已经拥有这个形状时，从它派生，不要手写一份平行的类型。见 **encode-lessons-in-structure** 原则 skill。
+- **为不同语义的原始类型分别定义类型。** 两个参数底层类型相同、含义却不同时，为它们分别定义类型。创建时验证一次。
+- **外部数据解析前都没有类型。** JSON、RPC 载荷、CLI 参数、配置、环境变量和数据库行，都应在边界经过解析函数，转换成类型化模型。
+- **从权威 schema 派生类型。** schema 文件定义数据形状时，从它派生类型，不要另写一份。
+
+TypeScript 语法见 `typescript-best-practices` skill。

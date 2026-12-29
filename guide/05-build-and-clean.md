@@ -1,16 +1,17 @@
 ---
 title: "构建并清理 diff"
 description: "你说清看到了什么，证据由构建类 playbook 去要。本页讲常见构建任务的提示词怎么写，以及让 diff 好审的清理习惯。"
-sourceUrl: "https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/05-build-and-clean.md"
+sourceUrl: "https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/05-build-and-clean.md"
 meta:
-  updated_at: "2026-10-19T09:35:18+08:00"
-  updated_by: "kimi-code-cli"
+  updated_at: "2026-11-17T09:32:22+08:00"
+  updated_by: "codex-cli"
   triggered_by: "routine pstack-daily-translate"
   translation:
-    model: "kimi-code/k3"
+    model: "gpt-6-luna"
     effort: "default"
-    translated_at: "2026-10-19T09:35:18+08:00"
-    source_version: "0.15.27 / f9be7aa"
+    translated_at: "2026-11-17T09:32:22+08:00"
+    source_commit: "2f87c854fe3e2fcda44ca86b46ede35aad3c46b7"
+    source_version: "0.15.43 / 2f87c85"
 ---
 
 > [!NOTE]
@@ -20,7 +21,7 @@ meta:
 >
 > 对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/official-guide/05-build-and-clean/)
 >
-> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/05-build-and-clean.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/05-build-and-clean.md)（提交 `88d4751`）
+> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/05-build-and-clean.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/05-build-and-clean.md)（提交 `aa9d1df`）
 
 # 构建这次改动，并清理 diff
 
@@ -80,7 +81,7 @@ meta:
 
 ## 提交前先清理
 
-[Opening a PR playbook](../skills/poteto-mode/playbooks/opening-a-pr.md) 每次提交前都会对 diff 跑一遍 `/deslop`，并用 [`/unslop`](../skills/unslop/SKILL.md) 处理 PR 描述和 commit 说明。`/deslop` 属于 `cursor-team-kit` 插件，不在 pstack 里。没有装的话，就用大白话提出同样的要求：删掉复述代码的注释、没有依据的防御检查、已经没人走的兼容分支，以及跟这次改动无关的修改。
+[Opening a PR playbook](../skills/poteto-mode/playbooks/opening-a-pr.md) 每次提交前都会对 diff 跑一遍 `/deslop`，而 poteto-mode 会用 [`/unslop`](../skills/unslop/SKILL.md) 处理 PR 描述和 commit 说明。`/deslop` 属于 `cursor-team-kit` 插件，不在 pstack 里。没有装的话，就用大白话提出同样的要求：删掉复述代码的注释、没有依据的防御检查、已经没人走的兼容分支，以及跟这次改动无关的修改。
 
 处理文字时，`/unslop` 接收一个目标，再加上你自己的额外规则：
 

@@ -8,55 +8,33 @@ disable-model-invocation: true
 
 编辑文本，去除 AI 模式。扫描下列模式，然后重写。保留含义，匹配预期语气。
 
-## 应检测并修复的模式
-
 规则编号是其他 skill 引用的稳定 id。删除的规则留空号。
 
-### 内容
-
-3. **肤浅的 -ing 短语。** 「highlighting...」「ensuring...」「reflecting...」「showcasing...」「fostering...」。删除或展开并给出真实来源。
-5. **模糊归因。** 「Experts believe」「Industry reports suggest」「Some critics argue」。点名来源或删除。
-
-### 语言
-
-7. **AI 词汇。** Additionally、crucial、delve、enduring、enhance、fostering、garner、interplay、intricate、landscape（抽象）、pivotal、showcase、tapestry（抽象）、testament、underscore、vibrant。换成平实词。
-8. **「是」的花式说法。** 「serves as」「stands as」「boasts」「features」。说「是」或「有」。
-9. **「Not just X, but Y.」** 直接陈述要点。
-10. **规则三。** 不要硬凑成三组。用自然数量。
-11. **同义轮换。** 一段里 protagonist、main character、central figure、hero 轮换。选一个，重复它。
-12. **假范围。** 「from X to Y」而 X、Y 不在有意义尺度上。直接列主题。
-
-### 风格
-
-13. **滥用 em dash。** 完全避免 em dash。只用句号或逗号（不用括号、en dash、连字符冒充破折号）。需要分隔就结束句子或用逗号。
-14. **滥用冒号。** 冒号在列表或示例前可以，不作句中连接词。「If you're coming from traditional automation: instead of...」里冒号无增益。重写让要点独立，不要比较 framing。
-15. **滥用粗体。** 不要每个专有名词或缩写都 bold。
-16. **行内标题列表。** 特征是 bold 标签加冒号复述同一行：「**Performance:** Performance improved...」。改成散文。bold 引导以句号结尾、命名条目且后跟真正新细节的（「**Schema in TypeScript.** Tables live in one file.」）可以，不是 tell。
-17. **标题 Title Case。** 用句首大写（sentence case）。
-18. **装饰 emoji。** 从标题与 bullet 删除。
-19. **弯引号。** 用直引号。
-
-### 沟通 artifact
-
-20. **聊天机器人套话。** 「I hope this helps!」「Let me know if...」「Of course!」「Certainly!」「Found the smoking gun!」删除。
-22. **谄媚语气。** 「Great question! You're absolutely right!」直接回应。
-
-###  filler
-
-23. ** filler 短语。** 「In order to」→「To」。「Due to the fact that」→「Because」。删掉「It is important to note that」。
-24. **过度 hedge。** 「could potentially possibly be argued that it might」→「may」。
-25. **泛化结论。** 「The future looks bright.」陈述具体计划或事实。
-
-###  jargon
-
-26. **抽象隐喻名词。** Substrate（base）、wedge、wedge in（add）、vector（way、method）、locus、vantage、nexus、primitive 作名词、harness 作隐喻、surface（如「API surface」）、bedrock、scaffolding 作隐喻、modality、paradigm、gold-plating（more than the job needs）、ratchet 作隐喻（机制真名，或 a limit that only tightens）、evacuate 指搬代码（move out）、endgame（the last phase）、north star、flywheel。读起来像技术词，通常有更平实的具体词。选具体词。
-
-### 平实表达
-
-27. **说做什么，不说感觉。** 「the database stays close at hand」「SQL you can read」「types that follow your schema」命名的是感觉。修复应命名机制或数字：「`.toSQL()` returns the exact string sent to the database」「a column rename fails the build」。问这句告诉读者做什么或知道什么，然后写那个。若无法 restate 为具体指令、事实或数字，删掉。再检查：若句原封不动可出现在别的项目文档，它对本项目什么也没说。删掉。
-28. **缩短或拆分密句。** 读者须回溯才能 parse 就拆两句或删从句。一句一思。
-29. **主动语态。** 优先。抓「is/are/was/were + past participle」并点名 actor：「queries are validated」→「the compiler validates queries」。仅 actor 未知或无关时被动可接受。
-30. **删副词或用更强动词。** 「runs quickly」→「is fast」或数字，「significantly improves」→实测 delta。副词撑弱动词说明动词选错了。
-31. **优先平实词。** 「utilize」和「leverage」→「use」，「facilitate」→「help」，「numerous」→「many」，「in the event that」→「if」。花哨同义词很少更清晰。
-32. **矫饰 prose。** 有字面说法处用隐喻或 flourish：格言（「wire it or delete it」）、为效果的修辞碎片、拟人代码（「the plan holds it」）、比喻动词（「rides along」「stands on」）、stock framing。 「A dial worth turning」→「a parameter worth varying」。说本意。规则 26 覆盖隐喻名词。
-33. **过度压缩。** 丢冠词、无动词碎片、符号语、缩写让读者解码而非阅读。「Parser rejects bad date → exit 2, no write」→「The parser rejects a bad date, exits with code 2, and writes nothing.」写完整句，有冠词动词，展开箭头与缩写。
+3. 不要用不提供事实的 -ing 短语结尾，例如「highlighting...」。
+5. 不要模糊归因，例如「专家认为」。点名来源或删掉。
+7. 不用 AI 常见词：additionally、crucial、delve、enhance、foster、landscape、pivotal、showcase、testament、underscore、vibrant。
+8. 不用「serves as」「stands as」「boasts」「features」代替「is」或「has」。
+9. 不写「Not just X, but Y」。直接说要点。
+10. 不要硬凑三项。
+11. 同一事物只用一个名字，并保持一致。
+12. X 和 Y 不在真实尺度上时，不要写「from X to Y」。
+13. 不用 em dash、en dash、连字符充当破折号，也不要用括号代替。改用句号或逗号。
+14. 冒号只放在列表或示例前，不要在句中连接想法。
+15. 不要把每个专名或缩写都加粗。
+16. 不用加粗标签加冒号重复本行内容。以句号结尾、后接新细节的加粗引导语可以保留。
+17. 标题用 sentence case。
+18. 不用装饰性 emoji。
+19. 使用直引号。
+20. 删除聊天机器人套话，例如「I hope this helps!」「Let me know if...」。
+22. 不用赞美或附和开场，直接回应。
+23. 删除填充语，例如把「In order to」改为「To」，删掉「It is important to note that」。
+24. 最多保留一个不确定表达：「may」。
+25. 不写泛泛的结尾。说明具体计划或事实。
+26. 不用抽象隐喻名词，例如 substrate、wedge、vector、nexus、primitive、harness、surface、scaffolding、paradigm、ratchet、north star、flywheel。换成具体说法。
+27. 说清它做什么，不说感觉。写出机制或数字。无法改成具体指令、事实或数字的句子就删掉。
+28. 一句表达一个想法。难读的句子要拆开。
+29. 使用主动语态。除非动作主体未知或无关，否则点明主体。
+30. 删除副词，或换成更有力的动词和数字。
+31. 用平实的词，例如用「use」而不是「utilize」或「leverage」。
+32. 有直白说法时，不用隐喻、格言、拟人或比喻动词。
+33. 写完整句子，保留冠词和动词。把箭头和缩写展开说明。

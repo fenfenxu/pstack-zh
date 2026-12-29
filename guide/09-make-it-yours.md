@@ -1,17 +1,17 @@
 ---
 title: "把它变成你的"
 description: "生成你自己的 mode，留下一次会话的教训，用 /correct 改仓库拦住反复出现的错，写一个只做一件事的 skill，并在信任 skill 改动之前先做盲测。"
-sourceUrl: "https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/09-make-it-yours.md"
+sourceUrl: "https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/09-make-it-yours.md"
 meta:
-  updated_at: "2026-10-20T09:36:32+08:00"
-  updated_by: "kimi-code-cli"
+  updated_at: "2026-12-05T09:27:47+08:00"
+  updated_by: "codex-cli"
   triggered_by: "routine pstack-daily-translate"
   translation:
-    model: "kimi-code/k3"
+    model: "gpt-6-luna"
     effort: "default"
-    translated_at: "2026-10-20T09:36:32+08:00"
-    source_commit: "d457567332aa6989e753ea289f30ea2bfbc80bc0"
-    source_version: "0.15.28 / d457567"
+    translated_at: "2026-12-05T09:27:47+08:00"
+    source_commit: "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb"
+    source_version: "0.15.51 / aa9d1df"
 ---
 
 > [!NOTE]
@@ -21,11 +21,11 @@ meta:
 >
 > 对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/official-guide/09-make-it-yours/)
 >
-> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/09-make-it-yours.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/09-make-it-yours.md)（提交 `88d4751`）
+> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/09-make-it-yours.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/09-make-it-yours.md)（提交 `aa9d1df`）
 
 # 把它变成你的
 
-poteto-mode 是一个人的风格。它底下那套机制，也就是 playbook、路由和模型角色，换上你的风格一样好用。这一页讲怎么生成你自己的 mode，怎么留下一次会话的教训，怎么改仓库让 agent 不再重复同样的错，怎么写一个只做一件事的 skill，以及怎么在信任一次 skill 改动之前先测试它。
+poteto-mode 是一个人的风格。它底下那套机制，也就是 playbook、路由和模型角色，换上你的风格一样好用。这一页讲怎么生成你自己的 mode，怎么留下一次会话的教训，怎么改仓库让 agent 不再重复同样的错，怎么精简面向 agent 的文字，怎么写一个只做一件事的 skill，以及怎么在信任一次 skill 改动之前先测试它。
 
 起步比你想的更小就行。第一天不需要很多 skill，甚至不需要整个插件。用平常话提示，看 agent 败在哪，同一种失败出现两次，再加一个 skill 或一项检查。
 
@@ -53,7 +53,7 @@ poteto-mode 是一个人的风格。它底下那套机制，也就是 playbook�
 /reflect that took way too long. capture what we learned so the next run doesn't repeat it.
 ```
 
-[`/reflect`](../skills/reflect/SKILL.md) 把对话记录同时交给三个审查者。然后一个汇总者把它们的提议分进 `Accepted`、`Rejected` 和 `Backlog` 三类，在改动任何 skill 之前先等你批准。只批准那些会改变将来某个决定的提议。一次古怪的会话只是个例，算不上 rule。
+[`/reflect`](../skills/reflect/SKILL.md) 会读取对话记录，只保留那些会改变未来 agent 工作方式的经验，再把建议分到 `Accepted`、`Rejected` 和 `Backlog`。改 skill 之前会等你批准。只批准那些会改变将来某个决定的提议。一次古怪的会话只是个例，算不上 rule。
 
 <a id="fix-the-environment-with-correct"></a>
 ## 用 `/correct` 改环境
@@ -74,6 +74,16 @@ poteto-mode 是一个人的风格。它底下那套机制，也就是 playbook�
 它读最近的提交、回退、审查评论，以及解释 workaround 的那些评论，再把错归成类。同一类出现两次，才算一类。它按出现最多的类，一次修一类，每类一个提交，用能奏效的最高一层，并证明每条新检查都会在一次真实的旧错上失败。它还会在 agent 说明文件里留一张表，把每条 rule 和强制执行它的东西配在一起。没有任何东西强制执行的 rule，会作为重复出现。回复列出每一类、它的证据、选了哪一层，以及更高一层为什么不行。
 
 不带参数跑，它会自己从历史里找出这些类。`/reflect` 和 `/correct` 把活分开。`/reflect` 从一次会话改进 skill。`/correct` 改仓库，让这一类错回不来。修复是一条新边界时，把它和 `/architect` 配在一起。[并行跑多个 Project](./07-overnight.md#run-many-projects-in-parallel) 里有一条提示词，能对整个仓库两样一起做。
+
+## 用 `/no-prose` 精简面向 agent 的文字
+
+```text
+/no-prose
+```
+
+[`/no-prose`](../skills/no-prose/SKILL.md) 会审查范围内未结构化的面向 agent 的 Markdown，包括 `AGENTS.md`、`CLAUDE.md`、`.cursor/rules/**`、`.cursor/skills/**` 和架构文档。它把能机械强制执行的说法编码成代码、类型、lint 或测试，并删除代码或现有检查已经强制执行的说法。如果仍有文字，就按 [Eval playbook](../skills/poteto-mode/playbooks/eval.md) 做三组盲化消融；未达到预先登记的精简门槛的文字会被删除。
+
+`/correct` 和 `/no-prose` 分工不同。`/correct` 从反复出现的 agent 错误入手并编码修复。`/no-prose` 自上而下审查现有文档、rules 和 skills，删除盲化消融未能证明价值的文字。
 
 ## 写一个只做一件事的 skill
 

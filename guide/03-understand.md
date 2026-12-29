@@ -1,16 +1,17 @@
 ---
 title: "先理解代码"
 description: "改没看懂的代码，不易察觉的回归就是这样上线的。先做只读调查，再用 /how、/why、/teach 和 /recall。每种都会让 agent 用你能核对的话解释自己。"
-sourceUrl: "https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/03-understand.md"
+sourceUrl: "https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/03-understand.md"
 meta:
-  updated_at: "2026-10-19T09:35:18+08:00"
-  updated_by: "kimi-code-cli"
+  updated_at: "2026-11-16T09:33:41+08:00"
+  updated_by: "codex-cli"
   triggered_by: "routine pstack-daily-translate"
   translation:
-    model: "kimi-code/k3"
+    model: "gpt-6-luna"
     effort: "default"
-    translated_at: "2026-10-19T09:35:18+08:00"
-    source_version: "0.15.27 / f9be7aa"
+    translated_at: "2026-11-16T09:33:41+08:00"
+    source_commit: "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7"
+    source_version: "0.15.42 / bf0c7cd"
 ---
 
 > [!NOTE]
@@ -20,7 +21,7 @@ meta:
 >
 > 对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/official-guide/03-understand/)
 >
-> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/03-understand.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/03-understand.md)（提交 `88d4751`）
+> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/03-understand.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/03-understand.md)（提交 `aa9d1df`）
 
 # 改代码前先理解它
 
@@ -38,7 +39,7 @@ pstack 给你四种入手的办法。`/how` 讲清代码现在在做什么。`/w
 /poteto-mode investigate why background jobs time out every few hours. give me what we know, what data you used, and your best hypotheses. don't change any code yet.
 ```
 
-「don't change any code yet」会把这次交给 [Investigation playbook](../skills/poteto-mode/playbooks/investigation.md)。它会跑 `/how`，问动机时再加上 `/why`，交回一份带出处的讲解。几个选项里做选择时，它会给一条建议，并附一张取舍表。问「what data you used」，是让 agent 把自己的证据和猜测分开。finding 指向修复时，把修复当成新任务再开。
+「don't change any code yet」会把这次交给 [Investigation playbook](../skills/poteto-mode/playbooks/investigation.md)。它会追踪代码；问动机时再加上 `/why`，交回一份带出处的讲解。几个选项里做选择时，它会给一条建议，并附一张取舍表。问「what data you used」，是让 agent 把自己的证据和猜测分开。finding 指向修复时，把修复当成新任务再开。
 
 ## 用 `/how` 追踪行为
 
@@ -46,7 +47,7 @@ pstack 给你四种入手的办法。`/how` 讲清代码现在在做什么。`/w
 /how do we dedupe notifications? is there an n+1 when we look up subscribers?
 ```
 
-直接问你真正想问的。[`/how`](../skills/how/SKILL.md) 会读代码，按资深工程师带你上手这个子系统的深度来回答。它会讲运行时流程、关键类型，以及容易看漏的地方。子系统很大时，它会先派出两到四个只读的探索者分头去看。问题很窄时，它就直接读、直接讲。
+直接问你真正想问的。[`/how`](../skills/how/SKILL.md) 会读代码，按资深工程师带你上手这个子系统的深度来回答。它会讲运行时流程、关键类型，以及容易看漏的地方。它会启动一个只读子代理来探索代码并撰写说明。
 
 ## 用 `/why` 挖历史
 
@@ -54,7 +55,7 @@ pstack 给你四种入手的办法。`/how` 讲清代码现在在做什么。`/w
 /why was the retry limit set to five? does the reason still hold?
 ```
 
-[`/why`](../skills/why/SKILL.md) 从版本控制查起，再把你的 MCP 能接到的各类证据同时查一遍，比如工单系统、长篇文档、团队聊天、可观测性平台、错误追踪和数据分析。报告里每一条都注明出处，直接证据和推断分开写。记录不多时，它会说「appears to」（看起来是）。什么都没查到，也会写进报告，因为「没人写下原因」本身就是答案。
+[`/why`](../skills/why/SKILL.md) 根据记录回答，而不是根据代码猜测。它会查看引入代码及后续每次改动的提交和 PR 讨论，线索不足时再查其他来源。答案会引用作者写下的内容，把 agent 自己的推断标明为推断，并说明记录没有回答什么，因为「没人写下原因」本身就是答案。
 
 这两个 skill 很自然就能连着用。如果你怀疑眼前这团乱是历史原因造成的，`do why first then how` 就是一条不错的提示词。
 

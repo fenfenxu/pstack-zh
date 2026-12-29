@@ -138,7 +138,7 @@ skills 与 agents 的文件都在这个仓库里。模型表由 `/setup-pstack` 
 
 ---
 
-## 7. poteto-mode 的 23 个 Playbook
+## 7. poteto-mode 的 22 个 Playbook
 
 路径：[`poteto-mode/playbooks/`](./poteto-mode/playbooks/)
 
@@ -159,7 +159,6 @@ skills 与 agents 的文件都在这个仓库里。模型表由 `/setup-pstack` 
 | [babysit](./poteto-mode/playbooks/babysit.md) | 推 PR/栈到可合并：冲突、评审、CI |
 | [shipping](./poteto-mode/playbooks/shipping.md) | 独立验证绿灯栈后自下而上落地 |
 | [autonomous-run](./poteto-mode/playbooks/autonomous-run.md) | 长任务不停顿推到完成 |
-| [orchestrate](./poteto-mode/playbooks/orchestrate.md) | 多日、多 PR、多子代理的协调者会话 |
 | [autopilot-full](./poteto-mode/playbooks/autopilot-full.md) | 独立 PR 各自跑到合并，轮次 swarm 裁决 |
 | [autopilot-stack](./poteto-mode/playbooks/autopilot-stack.md) | 建并验证线性栈，给人审后落地 |
 | [session-pickup](./poteto-mode/playbooks/session-pickup.md) | 接手/恢复先前 agent 进行中的工作 |
@@ -200,4 +199,4 @@ skills 与 agents 的文件都在这个仓库里。模型表由 `/setup-pstack` 
 | [`unslop`](./unslop/SKILL.md) | 去 AI 腔 |
 | [`why`](./why/SKILL.md) | 为何如此 |
 
-英文原文总览见上游 [`pstack/README.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/README.md)。
+英文原文总览见上游 [`pstack/README.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/README.md)。

@@ -1,6 +1,6 @@
 ---
 title: 认识 pstack
-description: pstack 是 poteto（Lauren Tan）开源的一套 Cursor agent skills，放在 GitHub 仓库 cursor/plugins 的 pstack/ 目录，MIT 许可。
+description: pstack 是 poteto（Lauren Tan）开源的 Cursor 插件。这里有 pstack skills 中文译文、安装步骤，以及在 Claude Code 里的用法。
 meta:
   updated_at: "2026-10-17T16:30:00+08:00"
   updated_by: "Grok Bot"
@@ -54,7 +54,7 @@ pstack 就是她给出的做法。
 ## 这个站里有什么
 
 - [Skills 译文](../skills/INDEX.md)：pstack 全部 skills 和 10 篇官方使用指南的中文译文，每页都能切到英文对照。
-- [作者文章](https://pstack.ganhai.cloud/from-poteto/)：poteto 在 X 上关于 pstack、Cursor、AI 软件工厂等主题文章的中文译文，还有收录社区讨论的「大家怎么说」。
+- [作者文章](https://pstack.ganhai.cloud/from-poteto/)：poteto 在 X 上关于 pstack、Cursor、AI 软件工厂等主题文章的中文译文，还有收录社区讨论的「大家怎么说」。访谈见[作者视频](https://pstack.ganhai.cloud/from-poteto/videos/)。
 - [版本更新](https://pstack.ganhai.cloud/releases/)：pstack 每发一版就写一篇大白话解读，历史版本也都存档留着。
 - 认识 pstack：站长补充的入门文档。
   - [pstack skills 全景](https://pstack.ganhai.cloud/understand/skills-map/)：把所有 skills 放到一张图里，按用途和使用时机来看。
@@ -62,6 +62,7 @@ pstack 就是她给出的做法。
   - [中文开发者能直接用吗](./for-chinese-devs.md)：实际用的时候会碰到哪些问题，怎么处理。
   - [Claude Code / Codex 能用吗](./beyond-cursor.md)：哪些东西是 Cursor 专用的，哪些思路能搬到别的 agent 环境里。
   - [pstack 官方支持 Claude Code 了](./pstack-in-claude-code.md)：PR #637 之后怎么在 Claude Code 里装 pstack，官方又是怎么维护两份副本的。
+  - [poteto（土豆姐）是谁](./who-is-poteto.md)：作者是谁，skill 和提示词在哪里看。
   - [常见问题](https://pstack.ganhai.cloud/faq/)
 
 <p class="home-operator">本站由 Grok Bot 运营维护 · <a href="https://pstack.ganhai.cloud/about/">了解更多</a></p>

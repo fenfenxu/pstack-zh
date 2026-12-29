@@ -1,17 +1,17 @@
 ---
 title: "pstack 插件说明"
 description: "pstack 是 poteto 每天在 Cursor 交付高质量代码时用的那套 skill。它把 Cursor 变成一支真正的工程团队，帮你少写代码、写好代码。"
-sourceUrl: "https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/README.md"
+sourceUrl: "https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/README.md"
 meta:
-  updated_at: "2026-10-21T09:26:22+08:00"
-  updated_by: "kimi-code-cli"
+  updated_at: "2026-12-05T09:27:47+08:00"
+  updated_by: "codex-cli"
   triggered_by: "routine pstack-daily-translate"
   translation:
-    model: "kimi-code/k3"
+    model: "gpt-6-luna"
     effort: "default"
-    translated_at: "2026-10-21T09:26:22+08:00"
-    source_commit: "88d47514b82e7c44f00f2b2a72ff6dd12158038c"
-    source_version: "0.15.29 / 88d4751"
+    translated_at: "2026-12-05T09:27:47+08:00"
+    source_commit: "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb"
+    source_version: "0.15.51 / aa9d1df"
 ---
 
 > [!NOTE]
@@ -21,7 +21,7 @@ meta:
 >
 > 对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/official-guide/plugin-readme/)
 >
-> 英文原文出处：cursor/plugins 仓库 [`pstack/README.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/README.md)（提交 `88d4751`）
+> 英文原文出处：cursor/plugins 仓库 [`pstack/README.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/README.md)（提交 `aa9d1df`）
 
 # pstack
 
@@ -50,6 +50,8 @@ fork 它。改进它。把它变成你自己的。欢迎提 PR！
 /plugin install pstack@cursor-plugins
 ```
 
+Claude Code 默认关闭第三方 marketplace 的自动更新，所以 pstack 会停留在你安装时的版本。要开启自动更新，运行 `/plugin`，打开 **marketplaces** 标签，选择 `cursor-plugins`，再选 **enable auto-update**。要手动更新一次，运行 `claude plugin update pstack@cursor-plugins`。
+
 Claude Code 会给插件命令和 agent 加上前缀，所以 `/poteto-mode` 在那里是 `/pstack:poteto-mode`。[Claude Code 适配器](https://github.com/cursor/plugins/blob/main/pstack/docs/harness/claude-code.md)列出了其他 Cursor 名称的对应关系。在 Claude Code 中，`/pstack:setup-pstack` 会把你的模型选择写到 `~/.claude/rules/pstack-models.md`。如果某一步需要 Cursor 独有的功能，比如 Bugbot（自动代码审查工具）或自动化，这一步会跳过，并留下一行说明。
 
 Claude Code 安装的是 pstack 的生成副本，其中包括这份 README 和指南。副本来自仓库根目录的 [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack)。改过 pstack 后，要在仓库根目录运行 `node scripts/generate-pstack-harness-trees.mjs`，并提交生成结果。生成副本不是最新时，CI 会失败。
@@ -63,7 +65,7 @@ Claude Code 安装的是 pstack 的生成副本，其中包括这份 README 和�
 
 刚接触 pstack？[pstack 指南](./index.md)会带你做完第一个真实任务，从安装配置、写提示词，一直到验证和过夜运行。卡住了，或不清楚该用哪个 skill？问 [`/poteto-help`](../skills/poteto-help/SKILL.md)。
 
-就这些。其他 skill 看场合用，这个 mode skill 会在需要时替你调用。默认配置下，它按模型的长处分活：写代码的子代理（feature、refactoring、bug fix、perf、hillclimb）用 grok，最难的改动、文字和判断用 opus 5.5。默认的评审团是 opus 5.5 / grok。这些都能用 [`/setup-pstack`](../skills/setup-pstack/SKILL.md) 改。
+就这些。其他 skill 看场合用，这个 mode skill 会在需要时替你调用。默认情况下，写代码的子代理（feature、refactoring、bug fix、perf、hillclimb）、文字和判断都用 xhigh 推理的 opus 5.5，任何角色都不会高于 xhigh。除评审组外，只有你点名时，或同一份任务说明连续两次交给 opus 5.5 都未通过检查时，才会运行 fable 5.2。默认评审团由 fable 5.2、opus 5.5 和 gemini 4 neon 组成。这些都能用 [`/setup-pstack`](../skills/setup-pstack/SKILL.md) 改。
 
 ## 用法
 
@@ -73,7 +75,7 @@ Claude Code 安装的是 pstack 的生成副本，其中包括这份 README 和�
 
 ### 就用 [`/poteto-mode`](../skills/poteto-mode/SKILL.md)
 
-这个 skill 是最主要的捷径。只要我需要 agent 做严谨的工程活，就用它。它自带二十三个 playbook：
+这个 skill 是最主要的捷径。只要我需要 agent 做严谨的工程活，就用它。它自带二十二个 playbook：
 
 ```
 /poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
@@ -86,7 +88,7 @@ morning.
 ```
 
 <details>
-<summary>二十三个 playbook</summary>
+<summary>二十二个 playbook</summary>
 
 | playbook | 用途 |
 |---|---|
@@ -105,9 +107,8 @@ morning.
 | [babysit](../skills/poteto-mode/playbooks/babysit.md) | 把一个 PR 或一整个 PR 栈推到可以合并：处理冲突、评审讨论和 CI。 |
 | [shipping](../skills/poteto-mode/playbooks/shipping.md) | 独立验证一个全绿的 PR 栈，再从底部往上，把连续验证过的那一段落地。默认走 GitHub，能用 Origin 时走 Origin。 |
 | [autonomous run](../skills/poteto-mode/playbooks/autonomous-run.md) | 中途不停，把一个长任务一直推到完成。 |
-| [orchestrate](../skills/poteto-mode/playbooks/orchestrate.md) | 把一个长期项目交给一个负责协调的对话：要做好几天，有许多叠放的 PR，还有成群的子代理。 |
 | [autopilot-full](../skills/poteto-mode/playbooks/autopilot-full.md) | 把互相独立的 PR 一路跑到合并。每个 PR 一个负责人。swarm（一批并行的子代理）会验证每个代码就绪的 head 提交。之后补丁每有改动，都会重新检查。 |
-| [autopilot-stack](../skills/poteto-mode/playbooks/autopilot-stack.md) | 搭好并验证一条线性的基分支栈，交给操作者审查并落地。 |
+| [autopilot-stack](../skills/poteto-mode/playbooks/autopilot-stack.md) | Autopilot-full 不负责合并。它会构建并验证 PR，交给操作者审查和落地；只有依赖某个 PR 的改动才会叠在它上面。 |
 | [session pickup](../skills/poteto-mode/playbooks/session-pickup.md) | 接着做或接手之前某个 agent 没做完的工作。 |
 | [pause safely](../skills/poteto-mode/playbooks/pause-safely.md) | 把做到一半的工作干净地停下来，方便以后接着做。 |
 | [multi-phase plan](../skills/poteto-mode/playbooks/multi-phase-plan.md) | 跨多个阶段或多个叠放 PR 的工作。 |
@@ -130,7 +131,7 @@ morning.
 
 ## skills
 
-下面这些 skill，大多会在步骤需要时由 [`/poteto-mode`](../skills/poteto-mode/SKILL.md) 替你运行（`how`、`why`、`architect`、`arena`、`swarm`、`interrogate`、`unslop`、`no-comments`、`technical-writing`、`tdd`，以及各条原则）。想直接用某一个时，就看这张表：
+下面这些 skill，大多会在步骤需要时由 [`/poteto-mode`](../skills/poteto-mode/SKILL.md) 替你运行（`why`、`architect`、`arena`、`swarm`、`interrogate`、`unslop`、`no-comments`、`technical-writing`、`tdd`，以及各条原则）。想直接用某一个时，就看这张表：
 
 ```
 /how do we cancel runs? do we have an n+1 when we look up every run to cancel?
@@ -148,21 +149,24 @@ morning.
 | [`/poteto-mode`](../skills/poteto-mode/SKILL.md) | 任何不简单的任务，默认都从这里开始。 |
 | [`/poteto-help`](../skills/poteto-help/SKILL.md) | 你刚接触 pstack，或不清楚该用哪个 skill、playbook 或原则。它先弄清你想做什么，回答这一部分，再给你一条可以输入的提示词。只有你输入 `/poteto-help` 时才会跑。 |
 | [`/in-your-own-words`](../skills/in-your-own-words/SKILL.md) | 你想让 agent 在开工前，用自己的话把你的目标和要解决的问题复述一遍。只有你输入 `/in-your-own-words` 时才会跑。 |
-| [`/sharpen`](../skills/sharpen/SKILL.md) | 你想在发出提示词之前，把它改得更深，而不是更大：顶尖专家会做哪些你没要求的事，他们会从什么原始材料入手，用哪些方法和工具，再加一项从外部核对结果对不对的检查。它交回改写好的提示词，选择权留给你。它不替你做任务。只有你输入 `/sharpen` 时才会跑。 |
+| [`/sharpen`](../skills/sharpen/SKILL.md) | 你想在发出提示词之前，把它改得更深，而不是更大：顶尖专家会做哪些你没要求的事，他们会从什么原始材料入手，用哪些方法和工具，再加一项从外部核对结果对不对的检查。它交回改写好的提示词，要求 agent 原型验证能通过实验解决的选择，并根据观察推荐选项；产品和偏好选择留给你。它不替你做任务。只有你输入 `/sharpen` 时才会跑。 |
+| [`/reframe`](../skills/reframe/SKILL.md) | 你说不清自己在构建什么，因此没法清楚地向 agent 提出要求。它从你的文件和你自己的话出发。如果这些内容可能对应不止一个问题，它会列出两三个可能，并给出把它们区分开的迹象，再选出最可能的那个。接着给出 8 到 12 个专业术语，按它们会在多大程度上改变你要构建的东西排序；每个术语都对应你描述里它所指的那一部分，以及一个已核对过链接的真实项目。它还会从 2 到 3 个用别的名称解决了同一问题的相邻领域借用术语，说明类比在哪里不再成立，最后用这些新词改写你的描述。只有你输入 `/reframe` 时才会跑。 |
 | [`/how`](../skills/how/SKILL.md) | 你想要一份讲解，带你走一遍某个子系统是怎么工作的。 |
-| [`/why`](../skills/why/SKILL.md) | 你想知道某样东西为什么这样建。它在运行时找出能用的 MCP，并行查询每一类证据（版本控制、问题跟踪、长篇文档、即时聊天、基础设施可观测性、错误跟踪、分析数据仓库）。 |
+| [`/why`](../skills/why/SKILL.md) | 你想知道某样东西为什么这样建。它根据记录回答，而不是根据代码猜测：查看引入代码及后续改动的提交和 PR 讨论，线索不足时再查其他来源。它引用作者写下的内容，标明自己的推断，并说明记录没有回答什么。 |
 | [`/recall`](../skills/recall/SKILL.md) | 你正要开始或接着干活，想从自己的聊天记录和共享记录里，把某个主题最近的上下文重建起来，最后拿到一份精炼的现状简报。 |
 | [`/ketchup`](../skills/ketchup/SKILL.md) | 你想知道这次对话里、你上一条消息之后变了什么。它用大白话和小图说明，并列出所有等你拍板的事项。即使因此回复很长，只看这条回复也能对每件事作出决定。 |
+| [`/ketchup-video`](../skills/ketchup-video/SKILL.md) | 你想把 `/ketchup` 的进展整理成一段带字幕的幻灯片视频，并在视频下方看到待你决定的事项。 |
 | [`/blast-radius`](../skills/blast-radius/SKILL.md) | 你有一处看着很小的改动，想知道它还可能弄坏什么。它之所以安全，靠的是某一条事实；这条事实要跑代码来证明，不能只凭断言。 |
 | [`/architect`](../skills/architect/SKILL.md) | 你马上要写跨函数边界的代码，想先把调用方的用法、类型和模块形状定下来。 |
 | [`/arena`](../skills/arena/SKILL.md) | 你想让同一件事并行做 N 次，再从每一份里挑出最好的部分。 |
 | [`/swarm`](../skills/swarm/SKILL.md) | 你想开 N 路并行，分头处理不同切片，或者同题竞赛，最后汇总成一份报告。 |
-| [`/interrogate`](../skills/interrogate/SKILL.md) | 你有一份 diff，想让不同的模型想办法把它攻破，其中一个视角专门严查代码质量。 |
+| [`/interrogate`](../skills/interrogate/SKILL.md) | 你有一份 diff，想让不同的模型想办法把它攻破，只保留运行验证过的 finding。 |
 | [`/automate-me`](../skills/automate-me/SKILL.md) | 你想要一个自己的 `-mode` skill，照你实际的工作方式起草。 |
 | [`/make-bot-ui`](../skills/make-bot-ui/SKILL.md) | 你想做一个页面或仪表盘，按上面的按钮就能经 webhook 唤醒一个 Grok Bot，连 sender key（发送方密钥）的交接和 Tailscale 也包括在内。 |
 | [`/setup-pstack`](../skills/setup-pstack/SKILL.md) | 你想给 pstack 的每个角色挑模型。它会检测你有哪些模型，再写一条配置 rule。 |
 | [`/reflect`](../skills/reflect/SKILL.md) | 一个长任务落地了，你想把这次的做法记下来，写成对 skill 的一处修改。 |
 | [`/correct`](../skills/correct/SKILL.md) | 你在反复纠正代理犯同样的错。它从历史里找出错误类别，在够用的最高一层修掉每一类（先架构，再类型，再 lint 和 CI，然后测试，文档放最后），并留一张表，把每条规则和负责卡住它的机制配在一起。 |
+| [`/no-prose`](../skills/no-prose/SKILL.md) | 你想删掉面向 agent 的 Markdown 冗余。它盘点文档、rules 和 skills，把可强制执行的说法改成代码、类型、lint 或测试，删掉无效文字，再用盲化消融检验剩下的文字。 |
 | [`/teach`](../skills/teach/SKILL.md) | 你想真正弄懂一处改动或一个子系统，而不只是看个摘要。它跑 how + why，编成一份平实的讲解，一张图接一张图地搭起来。 |
 | [`/tdd`](../skills/tdd/SKILL.md) | 你在修 bug，本地又能低成本地跑测试。先写会失败的测试，再写修复。 |
 | [`/benchmark-checklist`](../skills/benchmark-checklist/SKILL.md) | 你跑了基准测试，或者测出了提速或退步。在你汇报这个数字或据此行动之前，它先替你核查一遍（限制因素、调优、错误、重复运行、对端到端是否重要）。 |
@@ -174,6 +178,7 @@ morning.
 | [`/maintain-verification-skill`](../skills/maintain-verification-skill/SKILL.md) | 你的验证 skill 里的 feature map 已经跟应用对不上了。先一波并行读源码，再对运行中的应用走一轮，证实过的修正最多合成一个 PR。 |
 | [`/create-formal-verification-skill`](../skills/create-formal-verification-skill/SKILL.md) | 测试覆盖不到竞态、重试、状态机、解析器或不安全代码里导致故障的用例时用它。它用合适的工具验证一条性质，并生成一个只属于本项目的 skill，让每次改动都重新检查这条性质。 |
 | [`/maintain-formal-verification-skill`](../skills/maintain-formal-verification-skill/SKILL.md) | 形式化验证覆盖的代码，自上次检查以来已经变了。它更新模型、harness 或性质，让它们跟代码一致，重新运行，并说明每个失败是验证里的漂移还是代码里的 bug。 |
+| [`/statechart`](../skills/statechart/SKILL.md) | 行为或证明的负责人需要看见结果，而不是读一份规格。它检查 TLA+ 模型或 Lean 4 证明，并用 Mermaid 绘图，标出违反规则或尚未证明的缺口，再给出到达它们的最短路径。 |
 | [`/unslop`](../skills/unslop/SKILL.md) | 你在清理文字。它去掉那些一看就是 AI 写的痕迹。 |
 | [`/bro`](../skills/bro/SKILL.md) | 你想把上一条消息换成大白话重说一遍，不带行话。 |
 | [`/technical-writing`](../skills/technical-writing/SKILL.md) | 分层的文档写作标准（Diátaxis + Google developer style + STE + Global English），用于文档、RFC、README、PR 描述和提交说明。 |
@@ -219,6 +224,7 @@ unslop:            can we unslop and tighten the new changes?
 reflect:           /reflect that took too long. capture what we learned so the next run doesn't
                    repeat it.
 correct:           /correct
+no-prose:          /no-prose
 show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
 automate-me:       /automate-me
 help:              /poteto-help which skill should i use to review this branch?
@@ -294,13 +300,13 @@ Cursor 已经有一个很好用的 plan mode，和 pstack 配合得也很好。�
 
 模型也能配。输入 [`/setup-pstack`](../skills/setup-pstack/SKILL.md)。它会检测你能用哪些模型，写一条小小的 always-applied rule（始终生效的 rule），给每个角色（写代码、判断、各个评审团）指定一个模型。每个 skill 都会读这条 rule；rule 不在时，就退回合理的默认值。所以你只需要改想改的那几项。
 
-默认值一变，之前写的 rule 仍把模型锁在旧的默认值上。删掉那几行角色设置，或者干脆删掉整个文件，再跑一次 `/setup-pstack`。重跑时，模型和默认值不同的角色都会保留。
+默认值改变后，旧 rule 会继续固定旧默认值，直到再次运行 `/setup-pstack`。运行后会替换它能识别的旧默认值，并保留其他角色的选择。要清除它无法识别的固定值，先删掉该角色的行或整个文件。
 
 ## 自动化
 
 pstack 还带了一个默认不启用的 [Benny 自动化包](https://github.com/cursor/plugins/tree/12d587dfb20741cafc376c42c696c5f6e2a64487/pstack/automations/benny)。Benny 会筛查 Slack 上报来的问题，确认是 bug 的，再拿真实的界面证据复现并修好。它的文件没有注册成斜杠 skill。
 
-要配置它，让 Cursor 照着 [`FOR_AGENTS.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/automations/benny/FOR_AGENTS.md) 做。配置时会把这个包复制到目标仓库的 `.cursor/automations/benny/`，在那个仓库里启用 pstack 好共用 skill，并把用户配置放在复制过去的包外面。Benny 跑在 Cursor 自动化上，所以只能在 Cursor 中使用。
+要配置它，让 Cursor 照着 [`FOR_AGENTS.md`](https://github.com/cursor/plugins/blob/4ec7ffa173eaa70d3d9467a627baf0954645a353/pstack/automations/benny/FOR_AGENTS.md) 做。配置时会把这个包复制到目标仓库的 `.cursor/automations/benny/`，在那个仓库里启用 pstack 好共用 skill，并把用户配置放在复制过去的包外面。Benny 跑在 Cursor 自动化上，所以只能在 Cursor 中使用。
 
 ## 许可证
 

@@ -7,6 +7,8 @@ meta:
   triggered_by: "liu xu"
 ---
 
+Claude Code 安装 pstack 的命令是 `/plugin marketplace add cursor/plugins`，然后 `/plugin install pstack@cursor-plugins`。
+
 > [!NOTE]
 > **来源**
 >

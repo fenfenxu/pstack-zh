@@ -1,6 +1,6 @@
 ---
 title: Claude Code / Codex 能用吗
-description: 官方插件不能原样装。可移植的是规程与原则。Cursor 专属钩子要重写或降级。
+description: Claude Code 从 2026-10-17 起有官方安装方式。Codex 没有官方发行包。Cursor 专属钩子仍要重写或降级。
 meta:
   updated_at: "2026-10-17T16:30:00+08:00"
   updated_by: "Grok Bot"
@@ -9,11 +9,13 @@ meta:
 
 ## 结论
 
-**官方 pstack 插件不能原样装进 Claude Code 或 Codex。** 安装面是 Cursor 插件（`skills` + `agents`）。没有给 Claude Code / Codex 的官方发行包。
+Codex 现在不能按官方方式安装 pstack。**Claude Code 从 2026-10-17 起可以按官方方式安装 pstack。** 在 Claude Code 里执行 `/plugin marketplace add cursor/plugins`，再执行 `/plugin install pstack@cursor-plugins`。安装步骤见 [pstack 官方支持 Claude Code 了](./pstack-in-claude-code.md)。
 
-可搬走的是**规程与原则**。不能假装带走的是 **Task / 专用 agent 类型 / Cursor rules 路径 / sticky mode** 这一整套编排。
+**Codex 没有官方发行包。** 不要把 Cursor 插件目录原样拷进去，指望行为一样。
 
-下文的「Claude Code」指 Anthropic 的 coding agent。「Codex」指 OpenAI Codex CLI 一类。若你指的是别的产品，边界仍相同：没有 Cursor 的 Task 与插件 agents，完整 pstack 就不会按设计跑。
+两边都不能假装带走的是 **Task / 专用 agent 类型 / Cursor rules 路径 / sticky mode** 这一整套编排。能带走的是规程与原则。Claude Code 上的命令名也会变，例如 `/poteto-mode` 要写成 `/pstack:poteto-mode`。
+
+下文的「Claude Code」指 Anthropic 的 coding agent。「Codex」指 OpenAI Codex CLI 一类。
 
 ## 硬依赖（换宿主会断）
 
@@ -78,9 +80,9 @@ meta:
 
 ## 本站与官方不承诺什么
 
-- 不维护「pstack for Claude Code」或「pstack for Codex」发行版。
+- Claude Code 的安装以官方插件为准，本站不另做一份安装包。Codex 没有官方发行包。
 - 不保证把英文 skill 目录复制进其他宿主就能获得相同行为。
-- learn-pstack 帮助中文读者**理解**官方 Cursor 工作流。跨宿主移植是你的工程选择，不是本站交付物。
+- learn-pstack 帮助中文读者**理解**官方工作流。跨宿主移植是你的工程选择，不是本站交付物。
 
 ## 接下来
 
@@ -88,3 +90,4 @@ meta:
 - [中文开发者能直接用吗](./for-chinese-devs.md)
 - 相关阅读：[pstack 官方支持 Claude Code 了](./pstack-in-claude-code.md)（2026-10-17 起有官方的 Claude Code 安装方式）、[无版本号更新：pstack 支持 Claude Code](https://pstack.ganhai.cloud/releases/claude-code-support/)（PR #637 的翻译与代码解读）
 - 在 Cursor 里先跑通 [两个入口](./index.md) 后再谈移植
+- 也在 Claude Code 里用别的 skills：站长另做了 [Matt Pocock 技能库中文对照](https://mattpocock.ganhai.cloud/)，可以看 [pstack 和 Matt skills 怎么选](https://mattpocock.ganhai.cloud/which-skills/)

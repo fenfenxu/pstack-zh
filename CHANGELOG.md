@@ -36,7 +36,7 @@
 - **skill 更新。** opening-a-pr 这篇 playbook 的原文有改动。
   - [opening-a-pr](./skills/poteto-mode/playbooks/opening-a-pr.md)
 - **skill 更新。** orchestrate 这篇 playbook 的原文有改动。
-  - [orchestrate](./skills/poteto-mode/playbooks/orchestrate.md)
+  - [orchestrate](https://pstack.ganhai.cloud/skills-zh/poteto-mode/playbooks/orchestrate/)
 - **skill 更新。** perf-issue 这篇 playbook 的原文有改动。
   - [perf-issue](./skills/poteto-mode/playbooks/perf-issue.md)
 - **skill 更新。** refactoring 这篇 playbook 的原文有改动。

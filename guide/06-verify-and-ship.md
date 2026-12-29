@@ -1,17 +1,17 @@
 ---
 title: "验证结果并开 PR"
 description: "能编译不等于有证据。本页讲怎么写明完结条件、核对测出来的数字、为应用生成验证 skill、开 PR，再把 PR 一路推到合并。"
-sourceUrl: "https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/06-verify-and-ship.md"
+sourceUrl: "https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/06-verify-and-ship.md"
 meta:
-  updated_at: "2026-10-20T09:36:32+08:00"
-  updated_by: "kimi-code-cli"
+  updated_at: "2026-11-30T09:33:43+08:00"
+  updated_by: "codex-cli"
   triggered_by: "routine pstack-daily-translate"
   translation:
-    model: "kimi-code/k3"
+    model: "gpt-6-luna"
     effort: "default"
-    translated_at: "2026-10-20T09:36:32+08:00"
-    source_commit: "d457567332aa6989e753ea289f30ea2bfbc80bc0"
-    source_version: "0.15.28 / d457567"
+    translated_at: "2026-11-30T09:33:43+08:00"
+    source_commit: "4d5593ed7f5d978ab643800443aad3d8c131d289"
+    source_version: "0.15.49 / 4d5593e"
 ---
 
 > [!NOTE]
@@ -21,7 +21,7 @@ meta:
 >
 > 对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/official-guide/06-verify-and-ship/)
 >
-> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/06-verify-and-ship.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/06-verify-and-ship.md)（提交 `88d4751`）
+> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/06-verify-and-ship.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/06-verify-and-ship.md)（提交 `aa9d1df`）
 
 # 验证结果并开 PR
 
@@ -144,13 +144,23 @@ meta:
 
 这份 skill 还会记录每条检查覆盖哪些代码，以及检查最后一次与代码相符是在哪个提交。绕过这份 skill 的合并和重构，可能让检查在一份描述着已消失代码的模型上继续通过。在这之后，运行 [`/maintain-formal-verification-skill`](../skills/maintain-formal-verification-skill/SKILL.md)。它根据代码更新验证，重新运行，证明每条更新后的检查仍然能失败，并告诉你每个失败是验证里的漂移还是代码里的 bug。
 
+## 把行为画成状态图
+
+用模型术语写出的反例能说服你自己。拥有这个行为的 PM 或设计师，需要用他们的术语看见它。运行：
+
+```text
+/statechart what the user sees when they edit a note offline
+```
+
+[`/statechart`](../skills/statechart/SKILL.md) 把用户看到的东西画成一张 Mermaid 状态图，图由 TLA+ 模型生成，所以图和检查过的模型不会各走各的。读者的规则（「you never see Synced while you're offline」）变成不变量。图会标出每个违反规则的状态，报告会用读者的话给出到达该状态的最短路径。交付之前，agent 会在真实代码里把每条 bug 路径复现一遍，建模错误就不会以 bug 的身份到达读者。它还会把 Lean 4 证明编译成引理依赖流程图和证明树，并标出未证明缺口、失败步骤、原生代码和自定义公理。
+
 ## 开 PR
 
 ```text
 /poteto-mode open the pr. small ordered commits, evidence in the description.
 ```
 
-[Opening a PR playbook](../skills/poteto-mode/playbooks/opening-a-pr.md) 在 worktree（同一个仓库的另一份独立工作目录）里干活。它用 rebase 把改动整理成几个有序的小提交，清理 diff，再用 unslop 去掉文字里的 AI 腔，最后返回 PR 链接。五个范围窄的 PR 胜过一个臃肿的大 PR。把后续改动叠成新的 PR，也胜过让一个分支越长越大。
+[Opening a PR playbook](../skills/poteto-mode/playbooks/opening-a-pr.md) 在 worktree（同一个仓库的另一份独立工作目录）里干活。用 rebase 把改动整理成一组便于落地的提交，清理 diff，再把 PR 正文写成一分钟简报，最后开出可直接审查的 PR。把后续改动叠成新的 PR，也胜过让一个分支越长越大。
 
 ## 用 Babysit 把 PR 推到可合并
 
@@ -160,7 +170,7 @@ PR 一开，挡住合并的问题马上开始堆积。检查会挂，审查者�
 /poteto-mode babysit this pr. get it green.
 ```
 
-Babysit 会盯着 PR，在 GitHub 上用自带的监视脚本；Origin CLI 可用时，也可以用 Origin CLI。它按顺序处理问题：先解决冲突，再处理审查评论，最后是 CI。已知的修复会攒在一起，一次推送上去。这样检查只重跑一次，不用每修一处就重跑一遍。它筛评论时抱着怀疑的态度，因为人和机器人都会把真问题和噪声提在同一张列表里。真的 finding（审查中发现的问题）就修。噪声就驳回，并把反驳的证据贴在那条评论下面。如果你只想知道现状，就问得小一点。Babysit 会直接回答，不会启动那套循环：
+Babysit 会盯着 PR，在 GitHub 上用自带的监视脚本；Origin CLI 可用时，也可以用 Origin CLI。它按顺序处理问题：先解决冲突，再处理审查评论，最后是 CI。它绝不会 rebase 或 force-push。遇到冲突或基线过期时，会告诉你需要 rebase 的分支。它筛评论时抱着怀疑的态度，因为人和机器人都会把真问题和噪声提在同一张列表里。真的 finding（审查中发现的问题）就修。噪声就驳回，并把反驳的证据贴在那条评论下面。如果你只想知道现状，就问得小一点。Babysit 会直接回答，不会启动那套循环：
 
 ```text
 /poteto-mode check on pr 123. anything outstanding?

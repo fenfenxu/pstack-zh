@@ -6,13 +6,10 @@ disable-model-invocation: true
 
 # 最小化读者负担
 
-可维护性是读者理解代码必须做的工作。追踪两个轴：**需 trace 的层数**（问题与答案之间的 indirection）和**需持有的 state**（读者脑中要保持的 hidden 或 mutable context）。LOC、cyclomatic complexity 和「clean architecture」都是 proxy。Reader load 才是要害。两轴独立。50 个 global 的 flat file 可能与 6 层 adapter stack 一样难推理。两者都要 guard。这是 [Guard the Context Window](../principle-guard-the-context-window/SKILL.md) 的人类类比。读者的工作记忆也有限。
+读者负担就是读者理解代码必须做的工作。它有两个彼此独立的方面：从问题追到答案要经过多少层，以及读者脑中要记住多少隐藏或可变状态。两方面都要控制。
 
-- **Collapse 得不偿失的层：** 单 caller 的 wrapper、无第二实现的 adapter、从未需要的 speculative indirection。Inline 它们。
-- **让相邻层改变抽象。** 重复相同方法和参数的层增加 reader load 却无 compression。Collapse pass-through 层。
-- **要求 interface compression。** 隐藏很少复杂度的 broad interface 让读者既要学 surface 又要学实现。Prefer 隐藏 meaningful decision 的边界。
-- **缩小 state scope：** 优先纯函数（return 而非 mutation）、local 优于 field、field 优于 module state、module state 优于 global。Derive 而非 sync。
-- **在边界命名 invariant，** 不在每个 consumer 里，让读者只学一次。
-- 加层或加 state 前问：它是否在别处至少同等减少 reader load？
+- 折叠只负责转发的层：只有一个调用方的包装器、没有第二种实现的适配器、只传递参数的方法。把逻辑内联。
+- 缩小状态范围：优先返回值而非修改状态，优先局部变量而非字段，优先字段而非模块状态，优先模块状态而非全局状态。能推导就不要同步维护。
+- 在边界处给不变量命名一次，不要让每个调用方各自解释。
 
-**检验：** 新读者能否在 30 秒内回答「X 从哪来？」和「什么能改变 X？」若不能，砍层或砍 state。
+检验： 新读者能否在 30 秒内回答「X 从哪来？」和「什么能改变 X？」若不能，砍层或砍 state。

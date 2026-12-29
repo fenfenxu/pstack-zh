@@ -1,17 +1,17 @@
 ---
 title: "交给 /poteto-mode"
-description: "/poteto-mode 是总入口。你给它一个目标，它从二十三个 playbook 里挑出一个，把步骤抄进 todo 列表，需要时再调用其他 skills。"
-sourceUrl: "https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/02-poteto-mode.md"
+description: "/poteto-mode 是总入口。你给它一个目标，它从二十二个 playbook 里挑出一个，把步骤抄进 todo 列表，需要时再调用其他 skills。"
+sourceUrl: "https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/02-poteto-mode.md"
 meta:
-  updated_at: "2026-10-21T09:26:22+08:00"
-  updated_by: "kimi-code-cli"
+  updated_at: "2026-11-26T09:30:51+08:00"
+  updated_by: "codex-cli"
   triggered_by: "routine pstack-daily-translate"
   translation:
-    model: "kimi-code/k3"
+    model: "gpt-6-luna"
     effort: "default"
-    translated_at: "2026-10-21T09:26:22+08:00"
-    source_commit: "88d47514b82e7c44f00f2b2a72ff6dd12158038c"
-    source_version: "0.15.29 / 88d4751"
+    translated_at: "2026-11-26T09:30:51+08:00"
+    source_commit: "9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc"
+    source_version: "0.15.48 / 9e278fe"
 ---
 
 > [!NOTE]
@@ -21,11 +21,11 @@ meta:
 >
 > 对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/official-guide/02-poteto-mode/)
 >
-> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/02-poteto-mode.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/02-poteto-mode.md)（提交 `88d4751`）
+> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/02-poteto-mode.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/02-poteto-mode.md)（提交 `aa9d1df`）
 
 # 把工作交给 `/poteto-mode`
 
-`/poteto-mode` 是总入口。你给它一个目标，它从二十三个 playbook 里匹配出一个，把这个 playbook 的步骤抄进 todo 列表，再按步骤需要调用其他 skills。这一页讲好的提示词长什么样，也让你看到，真正需要写的其实很少。
+`/poteto-mode` 是总入口。你给它一个目标，它从二十二个 playbook 里匹配出一个，把这个 playbook 的步骤抄进 todo 列表，再按步骤需要调用其他 skills。这一页讲好的提示词长什么样，也让你看到，真正需要写的其实很少。
 
 ![调度员扳动道岔拉杆，把坐着轨道手摇车的机器人分往亮着灯的闸口。头顶的 /poteto-mode 发车牌上列着 BUG FIX、FEATURE 和 INVESTIGATION。](https://pstack.ganhai.cloud/guide/router.jpg)
 
@@ -50,7 +50,7 @@ flowchart TD
     J --> K
 ```
 
-图里画的是常见路线。此外还有一些 playbook，分别用来持续优化某个指标、诊断运行时症状和抓取到的 trace、做原型、让界面像素级对齐、编写和评估 skill、让 agent 自主跑完长任务、开 PR、把单个 PR 或一组堆叠 PR 照看到可以合并、交付一组验证过的堆叠 PR、全自动跑完一队 PR 或一组堆叠 PR、统筹整个项目规模的工作、接手之前的会话、安全地暂停、推进多阶段计划，以及清理 worktree（同一个仓库另外检出的一份独立工作目录）。全部 playbook 见 [playbook 目录](../skills/poteto-mode/SKILL.md)。
+图里画的是常见路线。此外还有一些 playbook，分别用来持续优化某个指标、诊断运行时症状和抓取到的 trace、做原型、让界面像素级对齐、编写和评估 skill、让 agent 自主跑完长任务、开 PR、把单个 PR 或一组堆叠 PR 照看到可以合并、交付一组验证过的堆叠 PR、全自动跑完一队 PR 或一组堆叠 PR、接手之前的会话、安全地暂停、推进多阶段计划，以及清理 worktree（同一个仓库另外检出的一份独立工作目录）。全部 playbook 见 [playbook 目录](../skills/poteto-mode/SKILL.md)。
 
 ## 直接说目标
 
@@ -60,7 +60,7 @@ flowchart TD
 /poteto-mode users get two notifications after a retry. repro first, then fix and verify.
 ```
 
-这是一条 Bug fix 提示词。「repro first」（先复现）是实打实的约束，不是客套话，playbook 会照办。看着 todo 列表填上 Bug fix 的各个步骤。跳过的步骤也看得见，会标着 `skip: <reason>`。
+这是一条 Bug fix 提示词。「repro first」（先复现）是实打实的约束，不是客套话，playbook 会照办。看着 todo 列表填上 Bug fix 的各个步骤。
 
 <a id="what-goes-in-a-prompt"></a>
 ## 提示词里写什么
@@ -98,7 +98,15 @@ flowchart TD
 /sharpen write a migration guide for the v2 config format.
 ```
 
-agent 会说出：顶尖专家会做哪些你没要求的事，他们会从最原始的什么材料入手，会用哪些具体的方法和工具，以及除了你和 agent 之外，什么能证明结果是对的。然后它把你的提示词改写成正好要这些东西，更深，但不变大，选择权留给你。它不替你做任务。读一读改写稿，再发出去，比如用 `/poteto-mode`。
+agent 会说出：顶尖专家会做哪些你没要求的事，他们会从最原始的什么材料入手，会用哪些具体的方法和工具，以及除了你和 agent 之外，什么能证明结果是对的。然后它把你的提示词改写成正好要这些东西，更深，但不变大。改写稿会要求 agent 原型验证能通过实验解决的选择，并根据观察结果推荐选项。产品和偏好选择留给你。它不替你做任务。读一读改写稿，再发出去，比如用 `/poteto-mode`。
+
+如果你说不清自己想做什么，先用 [`/reframe`](../skills/reframe/SKILL.md) 分析你的描述和文件：
+
+```text
+/reframe the settings page saves some fields right away and others only on submit, and people lose edits.
+```
+
+agent 会给出 8 到 12 个专业术语，并按它们对最终实现的影响排序。每个术语都会连到你描述中的对应部分、实际使用该术语且已核对过链接的项目，以及它能帮你向 agent 提出什么要求。它还会借用 2 到 3 个相邻领域解决同类问题的术语，说明类比在哪些地方不再成立，最后用这些新词改写你的描述。你可以直接发送改写稿，也可以再对它运行 `/sharpen`。
 
 ## 跟进写短
 
@@ -158,7 +166,7 @@ worktree 会越积越多。磁盘紧张时，可以这样问：
 
 打算回头再审的工作，会交给 [`/figure-it-out`](../skills/figure-it-out/SKILL.md)。它负责设计这次运行分哪几个阶段，并用 [`/show-me-your-work`](../skills/show-me-your-work/SKILL.md) 记一份决策日志。完整的过夜交接约定，见 [睡觉时让工作继续跑](./07-overnight.md)。
 
-**坑：** 别在提示词里把 skills 一个个列出来（「use /how, then /architect, then /arena...」）。playbook 已经排好了顺序。你手写的顺序往往会打乱步骤，或者漏掉 playbook 本来会保留的步骤。只有想推翻某个具体选择时，才点名某个 skill。
+**坑：** 别在提示词里把 skills 一个个列出来（「use /architect, then /arena, then /interrogate...」）。playbook 已经排好了顺序。你手写的顺序往往会打乱步骤，或者漏掉 playbook 本来会保留的步骤。只有想推翻某个具体选择时，才点名某个 skill。
 
 完整的分派规则，直接读 [`poteto-mode`](../skills/poteto-mode/SKILL.md) 本身。
 

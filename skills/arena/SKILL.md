@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 1. 写明每个候选要产出什么。
 2. 定出评分标准，3 到 6 条可以具体打分的标准，说清*这个*任务做成是什么样。它是阶段 D 挑选时用的工具。候选只看得到任务。
-3. 选 runner（各自独立出方案的模型）。用 `~/.cursor/rules/pstack-models.mdc` 里的 `arena runners` 这一行。如果没有这条 rule 或没有这一行，默认 `claude-opus-5-5-xhigh` 和 `grok-4.7-xhigh-fast` 各一个。这一行或交叉评判那一行里写 `auto` 或 `inherit-parent` 的条目，指的是父模型，这时省略 `model`。如果 Task 工具拒绝某个配置的条目，这个席位改用同一模型族的默认值，并说明这件事。模型族按前缀分：`claude-*`，以及 `grok-*`，其中还包括 `cursor-grok-*` 和 `composer-*`。被拒绝的 `composer-*` 条目改跑 `grok-4.7-xhigh-fast`。哪个族都对不上时，用 `claude-opus-5-5-xhigh`。如果连默认值也被拒，从报错信息里挑同一族里最接近的有效 slug。arena 要覆盖好几个设计方向时，多开几个 runner。工作主要受生成量限制、不太考验判断时，用同一个模型跑 N 次。按这项工作给每个子代理选推理强度，以及用 fast 还是标准速度，见 **poteto-mode** skill 的 Subagents 一节。
+3. 选 runner（各自独立出方案的模型）。用 `~/.cursor/rules/pstack-models.mdc` 里的 `arena runners` 这一行。如果没有这条 rule 或没有这一行，默认分别用 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-neon-xhigh`。这一行里写 `auto` 或 `inherit-parent` 的条目指父模型，这时省略 `model`。如果 Task 工具拒绝某个配置的条目，这个席位改用同一模型族的默认值，并说明这件事。模型族按前缀判断，匹配最长的前缀：`claude-fable-*`、`claude-*` 和 `gemini-*`。比较前先去掉开头的 `cursor-`。其他 slug 的模型族是第一个连字符之前的文字。模型族的默认模型见上面的默认列表。如果该族没有默认值，或 Task 工具也拒绝默认值，就从报错信息里选同一族最接近的有效 slug；没有可用项时就移除这个席位并说明原因。移除后如果 runner 少于两个，就补到两个；配置行只有一个条目时补到一个即可。新增 runner 使用剩余 runner 的模型；如果没有剩余 runner，就省略 `model`，使用父模型，并说明原因。arena 要覆盖好几个设计方向时，多开几个 runner。工作主要受生成量限制、不太考验判断时，用同一个模型跑 N 次。按这项工作给每个子代理选推理强度，见 **poteto-mode** skill 的 Subagents 一节。
 4. 按 **separate-before-serializing-shared-state** 原则 skill，每个候选写到自己的位置（能用 git worktree 就用，否则用 `/tmp/arena-<slug>/candidate-<n>/`）。
 
 ## 阶段 B：扇出
@@ -25,11 +25,11 @@ disable-model-invocation: true
 
 ## 阶段 C：交叉评判
 
-阶段 B 的候选全部完成后，从 `~/.cursor/rules/pstack-models.mdc` 的 `arena cross-judge pool` 这一行里选一个模型。如果没有这条 rule 或没有这一行，就从 `claude-opus-5-5-xhigh` 和 `grok-4.7-xhigh-fast` 里选。尽量选和父模型不同族的。在这个模型上开一个只读的评判子代理。它看得到评分标准，看到的候选只有路径标签，逐条打分，并推荐一个基底、给出理由。它和你在阶段 D 里的阅读同时进行。候选还在写的时候，不要开它。
+阶段 B 的候选全部完成后，从 `~/.cursor/rules/pstack-models.mdc` 的 `arena cross-judge pool` 这一行里选一个模型。如果没有这条 rule 或没有这一行，就从 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-neon-xhigh` 里选。评判者不能和父模型来自同一供应商。供应商按阶段 A 第 3 步定义的模型族判断，但 `claude-fable-*` 和 `claude-*` 属于同一供应商。只按顺序尝试池中其他供应商的条目。`auto` 或 `inherit-parent` 指父模型，不能用于评判。默认池中，Claude 父模型使用 `gemini-4-neon-xhigh`。其他供应商的父模型先用 `claude-fable-5-2-high`，再用 `claude-opus-5-5-high-fast`。Task 工具拒绝条目时，根据报错信息使用同一模型最接近的有效档位或速度；没有可用项就试下一个条目。池中没有其他供应商的条目能运行时，再以同样方式尝试默认池里其他供应商的条目。都不能运行就跳过评判，在阶段 D 单独选基底并说明原因。如果不知道父模型，就按顺序尝试池中的真实 slug，并说明无法检查供应商。评判者看得到评分标准，候选以路径标签区分。它逐条打分，推荐一个基底并说明理由。它和你在阶段 D 里的阅读同时进行。候选还在写的时候，不要开它。
 
 ## 阶段 D：选基底
 
-挑之前，把每个候选从头读到尾。按评分标准一条一条给每个候选打分，不要凭整体感觉，再跟交叉评判的结果对照。基底选得一样，就确认这个选择。选得不一样，说明你们当中有一方有偏向，或者评分标准有歧义。两边的 rationale 都读完再决定。
+挑之前，把每个候选从头读到尾。按评分标准一条一条给每个候选打分，不要凭整体感觉。阶段 C 有评判者时，再与其结果对照。基底选得一样，就确认这个选择。选得不一样，说明你们当中有一方有偏向，或者评分标准有歧义。两边的 rationale 都读完再决定。
 
 基底要选将来维护的人最容易扩展、又不会破坏 invariant 的那个。两个难分高下时，按 Laziness Protocol，选边界更干净或 API 更小的。
 
@@ -45,4 +45,4 @@ disable-model-invocation: true
 
 ## 产出
 
-一份综合后的产物，旁边一段简短的综合说明，写明基底和理由、交叉评判的 verdict（结论）、每一处嫁接以及它来自哪个候选、拒掉了什么和为什么、有没有收敛或掉队，以及验证结果。
+一份综合后的产物，旁边一段简短的综合说明，写明基底和理由、交叉评判的 verdict（结论）或阶段 C 跳过评判、每一处嫁接以及它来自哪个候选、拒掉了什么和为什么、有没有收敛或掉队，以及验证结果。

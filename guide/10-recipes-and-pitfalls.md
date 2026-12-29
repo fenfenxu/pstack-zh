@@ -1,17 +1,17 @@
 ---
 title: "配方与坑"
 description: "值得照抄的提示词，加上每个人都会犯一次的错。用的时候，把路径和完结条件换成你自己的。"
-sourceUrl: "https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/10-recipes-and-pitfalls.md"
+sourceUrl: "https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/10-recipes-and-pitfalls.md"
 meta:
-  updated_at: "2026-10-21T09:26:22+08:00"
-  updated_by: "kimi-code-cli"
+  updated_at: "2026-11-16T09:33:41+08:00"
+  updated_by: "codex-cli"
   triggered_by: "routine pstack-daily-translate"
   translation:
-    model: "kimi-code/k3"
+    model: "gpt-6-luna"
     effort: "default"
-    translated_at: "2026-10-21T09:26:22+08:00"
-    source_commit: "88d47514b82e7c44f00f2b2a72ff6dd12158038c"
-    source_version: "0.15.29 / 88d4751"
+    translated_at: "2026-11-16T09:33:41+08:00"
+    source_commit: "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7"
+    source_version: "0.15.42 / bf0c7cd"
 ---
 
 > [!NOTE]
@@ -21,7 +21,7 @@ meta:
 >
 > 对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/official-guide/10-recipes-and-pitfalls/)
 >
-> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/10-recipes-and-pitfalls.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/10-recipes-and-pitfalls.md)（提交 `88d4751`）
+> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/10-recipes-and-pitfalls.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/10-recipes-and-pitfalls.md)（提交 `aa9d1df`）
 
 # 配方与坑
 
@@ -91,7 +91,7 @@ ask /arena for a second opinion on this thread and our approach
 /interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's an actual bug or regression in behavior.
 ```
 
-这些限定语是真起作用的。「don't change anything yet」让它只读不改。不许挑小毛病的那条要求事先滤掉了噪声，所以标成 `Act on` 的 finding（审查发现的问题）都值得你花时间。
+这些限定语是真起作用的。「don't change anything yet」让它只读不改。不许挑小毛病的那条要求事先滤掉了噪声，所以验证过的 finding 都值得你花时间。
 
 ## 用一个失败测试修 bug
 
@@ -183,9 +183,11 @@ apply prove it works. show me the real output, not the build log.
 
 [`/ketchup`](../skills/ketchup/SKILL.md) 用大白话告诉你上一条消息之后变了什么，再列出每项等你拍板的事，附上它建议的选择、证据和风险。它只报告，不做任何改动。
 
+想看视频版的进展，运行 [`/ketchup-video`](../skills/ketchup-video/SKILL.md)。它用一段带字幕的幻灯片视频展示发生了什么，并在下方列出待你决定的事项。
+
 ## 常见的坑
 
-- **在提示词里把 skill 一个个列出来。** 「use /how then /architect then /arena」会打乱 playbook 已经排好的步骤。说清目标和约束就行。只有想改掉某个默认选择时，才点名 skill。
+- **在提示词里把 skill 一个个列出来。** 「use /architect then /arena then /interrogate」会打乱 playbook 已经排好的步骤。说清目标和约束就行。只有想改掉某个默认选择时，才点名 skill。
 - **完结条件含糊。** 「make it better」没给 `/loop` 留下任何可检查的东西。给一个能判定通过或失败的命令或产物。
 - **一上来就抛出你对原因的猜测。** agent 会往你指到的地方搜。先让它重述问题，再分享你的直觉。
 - **接住第一版设计。** 只试一次，模型最先想到的形状就定死了。要几份原型或 `/architect`，再从证据里挑。
@@ -195,7 +197,7 @@ apply prove it works. show me the real output, not the build log.
 - **相信一个没核对过的数字。** 热缓存或一条没跑到的代码路径，都能假造加速。数字发出去之前，先跑 `/benchmark-checklist`。
 - **同一个错靠手改。** 聊天里纠正一次，只帮这一轮。`/correct` 改仓库，后面的运行就不会再犯。
 - **拿 `/arena` 做覆盖检查。** `/arena` 把同一份设计或代码简报重复跑几遍，再选一份作基座，把最好的部分嫁接上去。`/swarm` 把工作拆成切片，或按事先声明的几路竞速分开跑，最后汇总成一份报告。
-- **审查意见照单全收。** 不管是机器人还是人，交上来的清单里都是真问题和噪声混在一起。`/interrogate` 会把 finding 分成「要处理」和「驳回」两堆，每条都附上理由。哪一条你都可以改判到另一堆。
+- **审查意见照单全收。** 不管是机器人还是人，交上来的清单里都是真问题和噪声混在一起。`/interrogate` 只保留重跑后得到证明的 finding，并列出放弃的内容及原因；你可以推翻它的判断。
 - **把 `auto` 当成模型 slug。** `auto` 和 `inherit-parent` 的意思是「不填 model 字段，让子代理沿用父对话的模型」。[安装那一页](./01-setup.md) 讲了这些角色。
 - **凭构建变绿就报告成功。** 构建只能证明代码能编译。去要真实的命令、流程、存下来的值或性能剖析结果，并且要求回复里附上证据。
 - **自己手写 `SKILL.md`。** 让它走 [Authoring or modifying a skill playbook](../skills/poteto-mode/playbooks/authoring-a-skill.md)，这样才会有校验和复审。

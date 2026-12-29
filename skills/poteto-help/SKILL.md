@@ -49,7 +49,7 @@ disable-model-invocation: true
 
 pstack 是为 Cursor 做的，也能装进 Claude Code：先 `/plugin marketplace add cursor/plugins`，再 `/plugin install pstack@cursor-plugins`。在那里，每个命令都带 `pstack:` 前缀，例如 `/pstack:poteto-mode`。[Claude Code 适配器](https://github.com/cursor/plugins/blob/main/pstack/docs/harness/claude-code.md)负责对应 Cursor 里的名字；需要 Cursor 独有功能的步骤，例如 Bugbot 或 Automations，会跳过并留一行说明。
 
-别的工具也能读这些 skill，因为它们用的是 Agent Skills 格式。但大多数工作流 skill，包括 `/poteto-mode`、`/how`、`/why` 和 `/teach`，会按每个角色各自的模型拉起 Cursor 子代理，而 Custom Mode 和 `/loop` 又是 Cursor 的功能，所以这些部分到了别的工具里可能用不了。
+别的工具也能读这些 skill，因为它们用的是 Agent Skills 格式。但大多数工作流 skill，包括 `/poteto-mode`、`/how` 和 `/teach`，会拉起 Cursor 子代理，其中有些会按角色指定模型，而 Custom Mode 和 `/loop` 又是 Cursor 的功能，所以这些部分到了别的工具里可能用不了。
 
 ## 用 `/poteto-mode` 开工
 
@@ -72,11 +72,13 @@ pstack 是为 Cursor 做的，也能装进 Claude Code：先 `/plugin marketplac
 | 严谨地做任何不简单的任务 | [`/poteto-mode`](../poteto-mode/SKILL.md) |
 | 开工前核对 agent 是否理解了目标和要解决的问题 | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
 | 发送前把提示词改写得更深，而不是更大：顶尖专家会补上什么、他们的原始材料和方法，以及一项外部检查。它只交回提示词，不替你做任务 | [`/sharpen`](../sharpen/SKILL.md) |
+| 学会描述自己正在构建的东西所需的专业术语，包括从相邻领域借用的说法，每个引用的来源都经过核对，并用这些术语改写自己的描述 | [`/reframe`](../reframe/SKILL.md) |
 | 弄清代码现在怎么运作，或新代码该放在哪 | [`/how`](../how/SKILL.md) |
 | 弄清代码为什么是这个形状，或某个数字是从哪来的 | [`/why`](../why/SKILL.md) |
 | 用大白话弄懂一次改动或一个子系统 | [`/teach`](../teach/SKILL.md) |
 | 补上自己最近在某个话题上的进度 | [`/recall`](../recall/SKILL.md) |
 | 补上这次对话里、自己上一条消息之后变了什么，用大白话和小图，每件等自己的事都列出来，只看回复就能做决定 | [`/ketchup`](../ketchup/SKILL.md) |
+| 像 `/ketchup` 一样回顾进展，用一段带字幕的幻灯片视频展示，并在下方列出待决定事项 | [`/ketchup-video`](../ketchup-video/SKILL.md) |
 | 弄清一小段 diff 可能在自身以外弄坏什么 | [`/blast-radius`](../blast-radius/SKILL.md) |
 | 动手写跨函数边界的代码之前，先定下类型和模块形状 | [`/architect`](../architect/SKILL.md) |
 | 对同一份简报做几次尝试，再合成最好的一份 | [`/arena`](../arena/SKILL.md) |
@@ -92,6 +94,7 @@ pstack 是为 Cursor 做的，也能装进 Claude Code：先 `/plugin marketplac
 | 让验证 skill 和它的 feature map 重新与应用对齐 | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | 对竞态、不变量或其他测试很少覆盖的性质做形式化验证 | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | 形式化验证覆盖的代码改动之后，让验证重新对齐，并弄清一次失败是漂移还是 bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
+| 把 TLA+ 模型或 Lean 4 证明画成 Mermaid 图，并给出到达每个违反规则或尚未证明的缺口的最短路径 | [`/statechart`](../statechart/SKILL.md) |
 | 汇报一个性能数字或按它行动之前，先把这个数字核一遍 | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | 跑一次大改或横切改动，或跑一次离开一阵再回来审的改动 | [`/figure-it-out`](../figure-it-out/SKILL.md) |
 | 一次运行期间留下决策日志，事后再审这份日志 | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |
@@ -99,6 +102,7 @@ pstack 是为 Cursor 做的，也能装进 Claude Code：先 `/plugin marketplac
 | 把自己的工作习惯做成一份个人 mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 | 把做完的任务里学到的东西写成 skill 改动 | [`/reflect`](../reflect/SKILL.md) |
 | 别让 agent 在这个仓库里重复同样的错误 | [`/correct`](../correct/SKILL.md) |
+| 审查 agent 文档文字，把可强制执行的规则改成代码和检查，再通过盲化消融精简其余内容 | [`/no-prose`](../no-prose/SKILL.md) |
 | 做一页带按钮的页面，按钮经 webhook 唤醒 Grok Bot | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | 在 pstack 里找路 | `/poteto-help` |
 
@@ -108,16 +112,16 @@ pstack 是为 Cursor 做的，也能装进 Claude Code：先 `/plugin marketplac
 
 - `/how` 解释代码在做什么。`/why` 解释原因。`/teach` 会跑其中一个或两个都跑，再用大白话解释结果。
 - `/arena` 给每个 worker 同一份简报，再把最好的部分合成起来。`/swarm` 把工作拆成切片或一场竞速，交回一份报告。
-- `/architect` 一定下设计就实现。加上「with checkpoint」，就可以在它写代码之前先审设计。
 - `/interrogate` 审这份 diff。`/blast-radius` 寻找 diff 以外会坏的地方，并证明那一件能使这次改动安全的事实。
 - `/recall` 跨最近的多次聊天重建上下文。`/ketchup` 只覆盖这一次对话里、用户上一条消息之后的部分。要接着某一个具体的聊天或分支做下去，用的是 Session pickup playbook。
-- `/figure-it-out` 设计一次严谨的运行。Orchestrate playbook 跑一项跨越多天、许多 PR 的项目。Autonomous run playbook 把一个任务推进到完成条件。
+- `/figure-it-out` 设计一次严谨的运行。Autonomous run playbook 把一个任务推进到完成条件。
+- `/correct` 从反复出现的 agent 错误入手并编码修复。`/no-prose` 自上而下审查现有文档、rules 和 skills，删除盲化消融未能证明价值的文字。
 
 不在 pstack 里：
 
 - `/deslop`、`control-cli` 和 `control-ui` 随 `cursor-team-kit` 插件提供。
 - `/loop` 和 `/create-skill` 是 Cursor 内置的。
-- pstack 没有 `/orchestrate` 这个 skill。Orchestrate 是 `/poteto-mode` 的一个 playbook。斜杠菜单里如果出现 `/orchestrate`，那是别的插件提供的。
+- pstack 没有 `/orchestrate` 这个 skill。斜杠菜单里如果出现 `/orchestrate`，那是别的插件提供的。
 
 ## playbook 和原则
 
@@ -127,10 +131,10 @@ playbook 是 `/poteto-mode` 里面的步骤清单，不是 skill，所以没有�
 - 「land the stack」跑 Shipping。
 - 「take over this branch」跑 Session pickup。
 - 「pause safely」跑 Pause safely。
-- 「full autopilot on this queue」跑 Autopilot-full。「stack them, don't ship」跑 Autopilot-stack。
+- 「full autopilot on this queue」跑 Autopilot-full。「autopilot, don't merge」跑 Autopilot-stack。
 - 「run the eval playbook」跑 Eval。
 
-没有 `/poteto-mode` 时，「babysit this pr」这样的说法，启动的会是 Cursor 自带的、做同一件事的 skill，而不是这里的 playbook。[`poteto-mode`](../poteto-mode/SKILL.md) 的 Playbooks 一节列出每个 playbook，以及各自什么时候用。[验证结果并开 PR](../../guide/06-verify-and-ship.md) 讲如何开 PR、如何 babysit，以及如何 land 一个 PR。
+没有 `/poteto-mode` 时，「babysit this pr」这样的说法，启动的会是 Cursor 自带的、做同一件事的 skill，而不是这里的 playbook。[`poteto-mode`](../poteto-mode/SKILL.md) 的 Playbooks 一节列出每个 playbook。[验证结果并开 PR](../../guide/06-verify-and-ship.md) 讲如何开 PR、如何 babysit，以及如何 land 一个 PR。
 
 pstack 没有做计划的 skill。Cursor 的 Plan Mode 跟它配合着用。工作如果跨多个阶段，或是叠放的 PR，向 `/poteto-mode` 要一份计划，跑的就是 [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md)。那个 playbook 写计划，不实现。设计上的问题，先用 Prototype playbook 或 `/architect`，在代码里定下来。
 

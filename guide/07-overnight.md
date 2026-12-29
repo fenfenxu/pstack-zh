@@ -1,16 +1,17 @@
 ---
 title: "睡觉时让工作继续跑"
 description: "能自己验证结果的 agent，才能放心把难活留给它过夜。靠的是可检查的完结条件、隔离的 worktree 或 cloud agent，和一份早上能审的决策日志。"
-sourceUrl: "https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/07-overnight.md"
+sourceUrl: "https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/07-overnight.md"
 meta:
-  updated_at: "2026-10-19T09:35:18+08:00"
-  updated_by: "kimi-code-cli"
+  updated_at: "2026-11-17T09:32:22+08:00"
+  updated_by: "codex-cli"
   triggered_by: "routine pstack-daily-translate"
   translation:
-    model: "kimi-code/k3"
+    model: "gpt-6-luna"
     effort: "default"
-    translated_at: "2026-10-19T09:35:18+08:00"
-    source_version: "0.15.27 / f9be7aa"
+    translated_at: "2026-11-17T09:32:22+08:00"
+    source_commit: "2f87c854fe3e2fcda44ca86b46ede35aad3c46b7"
+    source_version: "0.15.43 / 2f87c85"
 ---
 
 > [!NOTE]
@@ -20,7 +21,7 @@ meta:
 >
 > 对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/official-guide/07-overnight/)
 >
-> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/07-overnight.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/07-overnight.md)（提交 `88d4751`）
+> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/07-overnight.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/07-overnight.md)（提交 `aa9d1df`）
 
 # 睡觉时让工作继续跑
 
@@ -95,7 +96,7 @@ flowchart TD
 
 ## 夜里跑一整条队列
 
-上面那份交接，管的是一个任务、一个完结条件。有些晚上要做的更多，可能是一串互不相干的改动，也可能是一整个大项目。有三个 playbook 能把同样的信任放大到这种规模。
+上面那份交接，管的是一个任务、一个完结条件。有些晚上要做的更多，可能是一串互不相干的改动，也可能是一整个大项目。有两个 playbook 和一个 skill 能把同样的信任放大到这种规模。
 
 [Autopilot-full](../skills/poteto-mode/playbooks/autopilot-full.md) 把一串互不相干的 PR 一直跑到合并。每个 PR 配一个负责人 agent，从构建一路管到合并，但负责人不能凭自己的 verdict（验证后给出的判定）合并。负责人报告代码就绪时，一组新开的验证者会以 swarm（一群并行工作的子代理）的形式检查那一版。之后如果只是 rebase 或小修，就由一个新的验证者检查。只有新增行为或很大的新 diff，才会再次动用完整的 swarm。只有最终合并的那份补丁拿到干净的 verdict，才能合并：
 
@@ -103,22 +104,22 @@ flowchart TD
 /poteto-mode full autopilot on this queue. each item is independent. i want them merged by morning.
 ```
 
-[Autopilot-stack](../skills/poteto-mode/playbooks/autopilot-stack.md) 跑同样的负责人循环，但一个都不合并。你醒来会看到从基础分支往上、一个接一个叠起来的一串 PR，每一环都带着验证者的 verdict，由你自己审完再合并。如果改动之间互相牵连，或者你想在任何东西合并之前亲眼看过，就用它代替 Autopilot-full：
+[Autopilot-stack](../skills/poteto-mode/playbooks/autopilot-stack.md) 就是 Autopilot-full 不负责合并的版本。你醒来会看到已经验证过的 PR，每个都带着 verdict，由你自己审完再落地。只有依赖某个 PR 的改动才会叠在它上面。如果你想在任何东西合并之前亲眼看过，就用它代替 Autopilot-full：
 
 ```text
-/poteto-mode autopilot these five changes but stack them, don't ship. i'll land the stack in the morning.
+/poteto-mode autopilot these five changes, but don't merge. i'll land them in the morning.
 ```
 
-[Orchestrate](../skills/poteto-mode/playbooks/orchestrate.md) 用于任何一个 agent 都撑不到头的大项目：持续好几天，有很多叠在一起的 PR，还有成群的子代理，都归一个常驻的协调对话管。协调者写任务说明，收集子代理做完的东西，让最底下那个还没合并的 PR 保持全绿，自己从不写代码。这套机制是故意做得很重的。如果一个 agent 在一次会话里就能做完，这个 playbook 自己会把你指回上面「过夜前先说清」的做法：
+整个项目的工作，比如跨许多 package 的迁移，没有专属 playbook。`/poteto-mode` 会把大型或跨领域的工作交给 [`/figure-it-out`](../skills/figure-it-out/SKILL.md)，由它设计一套严谨的运行流程：
 
 ```text
-/poteto-mode orchestrate the store migration. own it until every package is converted and merged. i'll check in twice a day.
+/poteto-mode migrate every package to the new store. own it until each one is converted and merged. i'll check in twice a day.
 ```
 
 <a id="run-many-projects-in-parallel"></a>
 ## 并行跑多个 Project
 
-一个 [Cursor Project](https://cursor.com/blog/projects) 给协调者 agent 一条持久的对话。协调者不写代码。它指挥子代理。子代理默认在云上跑，笔记本盖上了，活还在继续。这就是 Orchestrate playbook 要的形态。给协调者的提示词以 `/poteto-mode` 开头，它开出的子代理就会跟着 playbook 走。
+一个 [Cursor Project](https://cursor.com/blog/projects) 给协调者 agent 一条持久的对话。协调者不写代码。它指挥子代理。子代理默认在云上跑，笔记本盖上了，活还在继续。给协调者的提示词以 `/poteto-mode` 开头，它开出的子代理就会跟着 playbook 走。每个 agent 启动后都会先读 [`worker.md`](../skills/poteto-mode/worker.md)，遵循启动说明中的要求，自行决定可撤销的事项，并提交可供审查的 PR。
 
 几个习惯有帮助：
 

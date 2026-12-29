@@ -15,6 +15,7 @@ description: 把真实的路径、skill 和做完的检查换进去。随意地�
 - `/poteto-mode read <thread>. restate the underlying issue in your own words, in plain english.`
 - `/in-your-own-words <long or messy ask>`
 - `/sharpen <the prompt you're about to send>`
+- `/reframe <what you're building, in your own words>`
 - `/poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 - `use /how to understand <subsystem>. then use /why to find out why it broke recently.`
 - `/recall my work on <topic> from last week, then read <issue>.`
@@ -41,7 +42,8 @@ description: 把真实的路径、skill 和做完的检查换进去。随意地�
 
 ## 审查并交付
 
-- `/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` 被驳回的那些也要读。
+- `/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` 也要读 Dropped 列表。
+- `/no-prose <dir or repo>` 审查面向 agent 的 Markdown，把可强制执行的规则编码进代码和 lint，再通过盲化消融精简其余内容。
 - `/create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` 这段代码经历合并或重构之后：`/maintain-formal-verification-skill`。
 - `/swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/poteto-mode open the pr. small ordered commits, evidence in the description.`
@@ -54,6 +56,6 @@ description: 把真实的路径、skill 和做完的检查换进去。随意地�
 - `/show-me-your-work catch me up on what you did last night.` 先读它的「Attention」节。
 - `/ketchup` 补上这次对话里、你上一条消息之后的变化，并列出每一件等你拍板的事。
 - `/poteto-mode full autopilot on this queue. each item is independent.`
-- `/poteto-mode autopilot these changes but stack them, don't ship. i'll land the stack.`
+- `/poteto-mode autopilot these changes, but don't merge. i'll land them.`
 - `/reflect capture what we learned so the next run doesn't repeat it.` 只批准那些会改变以后某个决定的改动。
 - `/bro` 用大白话把上一条回复再说一遍。

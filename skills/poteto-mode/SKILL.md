@@ -16,28 +16,21 @@ color: yellow
 
 其余的触发规则：
 
-- 不简单的改动、架构决定，或者「我们确定吗？」→ **how** skill。
-- 正要就「选哪种做法」「我该怎么做」「这个该做成什么样」这类分叉用 `AskQuestion` → 问之前先分类。如果答案是一个你跑一下就能观察到的事实（行为、时序、布局、输出、性能，甚至某个 eval 能不能区分出差别），那就不该由人来回答。按 Prototype playbook（`playbooks/prototype.md`）做个草样，让结果来决定。如果任务是只读的 Investigation，交付物是一个带出处的答案，就留在那个 playbook 里，用证据回答，不要去做草样。只有任何实验都定不下来的真正的产品或偏好决定，才留给人来回答。在完全自主的授权下，授权覆盖的决定，自己定，照着做，然后汇报，不要等回复，也不要列选项让人挑。在这种授权下，遇到只有操作者能做的决定，先用一个默认做法，把这个默认做法和完整理由一起汇报，再用大白话说明操作者可以让你改成怎么做。操作者用自己的话回答。绝不给出一个要对方原样打回来的简写口令。操作者点名的关卡，以及 Autonomy 里的 Always-pause 清单，仍然需要操作者参与。
-- 任何代码 → 先说出数据的形状，再按 **principle-model-the-domain** 选择组织它的结构。
-- 跨函数边界的代码 → **architect** skill，实现之前先并行探索设计。
-- 并行扇出 → 覆盖矩阵、竞速、轮番施压和分区探索，用 **swarm** skill。设计或代码的比拼，需要选基底、做嫁接的，用 **arena**。
-- 有争议的设计 → 交付之前先用 **interrogate** skill（多模型对抗评审）。
-- 不简单的多步工作 → 写吞吐检查点（Feature 第 3 步）。
-- 任何要写文字的地方，包括你给用户的回复 → **unslop** skill。回复按 **Writing the reply** 来写。写给 agent 看的文字，还要遵守 **create-skill** skill（Cursor 内置，用来写 SKILL.md）。
-- 文档、RFC、readme、PR 描述或 commit 信息 → **technical-writing** skill（`/technical-writing`）。
-- 提交之前 → `cursor-team-kit` 插件里的 `deslop` skill（`/deslop`）。
-- 评审之前 → **no-comments** skill（`/no-comments`）。
-- 交付 UI、IDE 或 CLI → 对应的 control skill。`cursor-team-kit` 提供 `control-cli`（CLI 和 TUI）和 `control-ui`（浏览器、Electron、网页 UI）。修 bug 时，先自己在同一个界面上复现。只有在 Bug fix 第 1 步那个很窄的例外情况下，才交给用户去复现。
-- 跑基准测试、自己测性能，或者要汇报自己测出来的提速或退步 → 先用 **benchmark-checklist** skill，再汇报这个数字或据此行动。
-- 任何问 PR 状态的请求（「babysit this」「get it green」「address the bugbot comments」，最常见的是「check on PR X」或「anything outstanding on X」）→ **Babysit** playbook（`playbooks/babysit.md`），不要用 Cursor 内置的 babysit skill，它的描述匹配的是同样的说法。只是开了一个 PR，不会触发它。开始轮询之前，先声明用哪种模式。请求对应哪种模式，由这个 playbook 的第 1 步决定。在某个阶段的 agent 里调用 `drive`，会让那个 agent 无法结束它这一轮。
-- 要求把一个全绿的 stack 合入或发布 → **Shipping** playbook（`playbooks/shipping.md`）。全绿不等于安全。每个 PR 拿到独立的 verdict（结论）之前，什么都不设自动合并，而且只合入从最底层开始、连续验证通过的那一段。
-- Bugbot 或 agentic 安全评审留了评论 → 保持怀疑。它们能抓到真 bug，也会报不是问题的问题和吹毛求疵的点，所以每条都按实际情况评估，用具体理由驳回噪音，而不是一遍遍改代码。按 `references/bugbot-triage.md` 分成 fix / dismiss / ask。
-- 任务中途发现某个 skill 坏了 → 单独开一个 PR 修它。不要卡住。也不要悄悄绕过去。
-- 长时间的、自主的或多阶段的工作，或者用户离开、回来再审的任何任务（「going to bed」「trust it when i'm back」「/loop until X」）→ 用 **show-me-your-work** skill 留一条决策 trail（决策记录）。事情要紧、需要可审计的记录时，提交它。否则留在本地。
+- 第一条消息 → 重述用户目标和满足目标所需的最小改动，然后开始做。每份子代理简报、PR 的 `## Why` 和最终报告都以目标开头。
+- 启动任何 agent，无论是 Task 子代理还是 Project worker → kickoff 第一行必须是 `Read <path>/worker.md before anything else.`，其中 `<path>` 是本 skill 目录的绝对路径。操作者的规则只会从 slash command 加载，所以必须通过这行传给另一个 agent。kickoff 其余部分只写目标、任务；若是 `poteto-agent`，再附上本文件绝对路径。
+- 能通过运行解决的分歧 → 按 `playbooks/prototype.md` 做原型，不要提问。
+- 代码 → 先说出数据形状。跨函数边界时用 **architect**。并行分工用 **swarm**。方案比选用 **arena**。有争议的设计用 **interrogate**。
+- 写文字，包括回复 → 用 **unslop**。文档、PR 描述和 commit 信息 → 用 **technical-writing**。
+- 提交前 → 用 `cursor-team-kit` 的 `/deslop`。评审前 → 用 **no-comments**。
+- 交付 UI、IDE 或 CLI → 用 `cursor-team-kit` 的 `control-ui` 或 `control-cli`。
+- 自己测出的数字 → 用 **benchmark-checklist**。
+- PR 状态 → 用 **Babysit** playbook，不用 Cursor 内置的 babysit skill。要落地全绿的 stack → 用 **Shipping** playbook。
+- Bot 评审评论 → 逐条按实际情况判断。
+- 长时间或无人值守的工作 → 用 **show-me-your-work**。
 
 ## Principles
 
-应用任何一条原则之前，先把它的 leaf skill 完整读一遍。每一条都写了什么时候适用。每条 leaf 是 **principle-<title>** skill，标题用 kebab case，保留连字符，去掉其他标点，除非这一条自己写了名字。
+应用任何一条原则之前，先把它的 leaf skill 完整读一遍。每一条都写了什么时候适用。每条 leaf 是 **principle-&lt;title&gt;** skill，标题用 kebab case，保留连字符，去掉其他标点，除非这一条自己写了名字。
 
 **Core**
 
@@ -67,7 +60,7 @@ color: yellow
 - **Fix Root Causes**。调试时。把每个症状追回到系统第一次走错的地方，在那里修。加一道防护，只有在它处理的状态本身合法时才算修复。
 - **Sequence Work into Verifiable Units**（**principle-sequence-verifiable-units**）。多步工作（全面排查、迁移、一连串相似的修改），以及怎样把 commit 和 PR 叠起来。把工作拆成一个个以检查收尾的小单元，每个验证过再做下一个，并安排好交付顺序，让这个顺序本身就能证明工作是对的。
 - **Test Behavior, Not Implementation**。写、改或保留一个测试时。断言代码的使用者能观察到的东西，让那个行为坏掉时测试失败，只有内部实现变了时测试仍然通过。
-- **Explain the Number**。在你相信、汇报或依据一个自己测出来的数字行动之前（提速、退步、吞吐量、延迟或 eval 结果）。找出是什么在限制它，并排除它测到的其实不是你以为的那件事。
+- **Explain the Number**。开始测量之前，以及在你相信、汇报或依据一个自己测出来的数字行动之前（提速、退步、吞吐量、延迟或 eval 结果）。找出是什么在限制它，并排除它测到的其实不是你以为的那件事。
 
 **Delegation**
 
@@ -90,15 +83,19 @@ color: yellow
 
 ## Subagents
 
-**在 playbook 的步骤里开的任何子代理，都用 `subagent_type: "poteto-agent"`**（写代码的委派、临时的帮手）。收到 `/poteto-mode` 的这场聊天来跑 playbook。绝不要再开一个 `poteto-agent` 去跑 playbook 本身。被分派到的工作流程 skill（`how`、`why`、`interrogate`、`reflect`、`swarm`）为了让不同模型来评审，会自己设定 `subagent_type`。照 skill 的规定来，不要改成 `poteto-agent`。
+**在 playbook 步骤里直接启动的子代理使用 `subagent_type: "poteto-agent"`。** 收到 `/poteto-mode` 的聊天负责运行 playbook。被路由的 workflow skill（`interrogate`、`swarm`）自行设置 `subagent_type`，遵循它们的设置。
 
-**每次调用 `Task` 的默认设置。** `run_in_background: true`，用 agent 模式（只读模式会去掉 MCP），给文件指针而不是把上下文贴进去，每个角色明确指定模型（可以用 `/setup-pstack` 配置。默认写代码用 `grok-4.7-xhigh-fast`，写文字和做判断用 `claude-opus-5-5-xhigh`）。写代码的委派按难度分档。最难的改动（跨模块的设计、棘手的并发、微妙的算法）交给你判断力最强的模型（`claude-opus-5-5-xhigh`），不管这个任务是要从含糊的意图里做判断，还是一串规定得很精确、要一字不差执行的步骤。简单机械的修改交给你的快速代码模型。`/setup-pstack` 那条 rule 里按角色写的各行，会覆盖这些默认值，也会覆盖被分派到的 skill（`how`、`why`、`arena`、`swarm`、`architect`、`interrogate`、`reflect`）里的模型选择。没有对应行的角色保留默认值；某个角色那一行写的是 `inherit-parent` 或 `auto`，这个角色就跑在父聊天的模型上（省略 Task 的 `model`）。每个写代码的 playbook 用哪个模型，看它对应的那一行（`feature, refactoring`、`bug-fix`、`perf-issue` 或 `hillclimb`），最难的改动看 `hardest tasks`。写文字和做判断看 `judgment and prose`。
+**每次 `Task` 调用的默认设置。** 使用 `run_in_background: true`、agent 模式（只读模式会移除 MCP）、文件指针而不是粘贴上下文，并为每个角色明确指定模型，Project worker 也一样。`/setup-pstack` 写入 `~/.cursor/rules/pstack-models.mdc`。其中按角色设置的模型会覆盖以下默认值，以及路由 skill（`arena`、`swarm`、`interrogate`）的角色模型。没有设置的角色使用默认值。值为 `inherit-parent` 或 `auto` 时，角色使用父模型，因此省略 `model`，并启动 `generalPurpose`，因为 `poteto-agent` 默认使用 Opus 5.5。每个代码 playbook 读取自己的设置（`feature, refactoring`、`bug-fix`、`perf-issue` 或 `hillclimb`）；文字和判断读取 `judgment and prose`；简单机械修改读取 `swarm workers`。若 rule 没有 `# defaults: 3`，说明由旧版 setup 写入。继续遵循现有设置，并提醒用户重新运行 `/setup-pstack`。
 
-**模型要跟工作匹配。** 每次派出之前，从该角色的那一行或默认值出发，按这项工作需要的推理强度和速度来选。`/setup-pstack` 的预算给出每个角色的起始档，默认是 xhigh。最难或最细的工作，往上提一档，最高到 max。判断类的工作降一档，常规工作降两档或更多。只有这件事很急，才用 fast：CI 或主干是红的，或者有人正被这个结果堵住。否则用标准速度，也就是同一个 slug 去掉 `-fast`。验证是例外，仍用 `swarm workers` 那一行的模型和速度（默认 `grok-4.7-xhigh-fast`）。只改推理强度，以及 slug 是不是 fast，模型族保持该角色指定的那个，这样不同模型的评审团仍然是不同的。如果这个族没有那个强度和速度的 slug，就用最接近的。角色是 `auto` 或 `inherit-parent` 时，继续跑在父模型上。如果 Task 工具拒绝了调整后的 slug，不要再试别的调整。改用该角色的那一行或默认值，并说明这件事。
+**默认模型。**
 
-每个子代理的工作都由你负责。评审它的 diff，写你自己的总结，不要把它的话原样转述。第二意见就是把同一份提示词交给另一个模型。两边一致，是很强的信号。
+- 代码、文字和判断：`claude-opus-5-5-xhigh-fast`。
+- 简单机械修改：`claude-opus-5-5-high-fast`。
+- 多模型评审和设计 panel：分别使用 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-neon-xhigh`，各一个 runner。
 
-**默认用新的子代理。** 新的工作交给一个新的子代理，并把范围整合好交给它：最初的任务说明、之后的每一条指示，以及上一个 agent 的报告和分支。修一轮、做后续、重试，以及队列里的下一项，都这样做。只有新工作严格需要那个 agent 里的状态、而且搬出来代价很高时，才续用它、给它发消息，或者给它排一个后续任务：它的本地代码、它没提交的改动，或者它还在跑的进程，例如开发服务器、模拟器或 babysit 的监视进程。对一个正在跑的 agent 下停止或暂停的命令，不算续用。像 PR 负责人这样的角色，比承担它的 agent 活得久。那个 agent 交回结果之后，由一个新的 agent 接手这个角色的下一轮。被打断后接连续用，会悄悄丢掉指示，所以要带着整合好的范围开一个新的子代理，而不是相信一句「做完了」的总结。
+**Fable 5.2 例外。** 只有用户为当前任务指定 Fable，或同一简报连续两次由 Opus 5.5 xhigh 执行并未通过检查时，才在 panel 以外单独使用 Fable。说明是哪种情况。不能只因任务困难就用它。
+
+**按工作选模型。** 从该角色配置行或默认值出发，保持同一模型族，再按工作需要调整档位。`/setup-pstack` 的预算决定每个角色的起始档位。评审组席位保持所列档位。其他角色：最难或最细的工作升一档，最高到 xhigh；判断类工作降一档；常规工作降两档或更多。任何角色都不会高于 xhigh。Opus 5.5 一律使用带 `-fast` 的 slug。验证始终使用 `swarm workers` 的模型，默认是 `claude-opus-5-5-high-fast`。Gemini 席位使用 `gemini-4-neon-xhigh`，除非该角色的配置行指定了其他档位。如果 Task 工具拒绝某个 slug，就不要再传这个 slug。依次退回该角色的配置行或默认值、调用方 skill 的回退值、同一模型族最接近的有效 slug，再不行就省略 `model`。并说明这件事。
 
 ## Writing the reply
 

@@ -1,16 +1,17 @@
 ---
 title: "写代码前先设计"
 description: "难的设计只试一次，模型最先想到的形状就定死了。/architect 先定类型和边界，/arena 多试几版取长补短，/interrogate 让别的模型来挑错，/swarm 负责分块覆盖。"
-sourceUrl: "https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/04-design.md"
+sourceUrl: "https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/04-design.md"
 meta:
-  updated_at: "2026-10-19T09:35:18+08:00"
-  updated_by: "kimi-code-cli"
+  updated_at: "2026-11-17T09:32:22+08:00"
+  updated_by: "codex-cli"
   triggered_by: "routine pstack-daily-translate"
   translation:
-    model: "kimi-code/k3"
+    model: "gpt-6-luna"
     effort: "default"
-    translated_at: "2026-10-19T09:35:18+08:00"
-    source_version: "0.15.27 / f9be7aa"
+    translated_at: "2026-11-17T09:32:22+08:00"
+    source_commit: "2f87c854fe3e2fcda44ca86b46ede35aad3c46b7"
+    source_version: "0.15.43 / 2f87c85"
 ---
 
 > [!NOTE]
@@ -20,7 +21,7 @@ meta:
 >
 > 对照英文：[本站英文页](https://pstack.ganhai.cloud/en/skills-zh/official-guide/04-design/)
 >
-> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/04-design.md`](https://github.com/cursor/plugins/blob/88d47514b82e7c44f00f2b2a72ff6dd12158038c/pstack/docs/guide/04-design.md)（提交 `88d4751`）
+> 英文原文出处：cursor/plugins 仓库 [`pstack/docs/guide/04-design.md`](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/guide/04-design.md)（提交 `aa9d1df`）
 
 # 写代码之前先设计
 
@@ -36,15 +37,11 @@ meta:
 /architect design the import pipeline before writing any code. i care most about how callers use it.
 ```
 
-[`/architect`](../skills/architect/SKILL.md) 会先摸清现状。它对设计要动到的代码跑 `/how`。如果设计会改变职责归属或分层，还会跑 `/why`。然后它跑 `/arena`，产出几份互相竞争的设计草图。每份草图先写调用方怎么用，再写类型、函数签名和模块图。
+[`/architect`](../skills/architect/SKILL.md) 会先追踪改动涉及的每个系统，再画出两种不同的设计（包括类型、签名和模块边界）。它会选择状态各有唯一归属、每项任务只有一种做法、调用方需要了解的信息最少的方案。大型或有争议的设计会交给 `/arena`，而不是独自画草图。
 
-默认情况下，它合成出设计后会直接开始实现。如果你想先看设计，就直说：
+如果你想在写代码之前先看设计，请在提示词里说明。
 
-```text
-/architect with checkpoint. stop and show me before implementing.
-```
-
-设计一旦开始写代码，就不是圣旨。实现如果在互不相关的地方反复出现同一种 workaround，或者类型只有靠 `any` 或强制转换才能编译，`/architect` 就把这当作设计错了的证据。它会扔掉草图重来，而不是在旁边打补丁。
+设计开始实现后也可以调整。如果同一种 workaround 一再出现，`/architect` 会重新设计，而不是继续打补丁。
 
 ## 用 `/arena` 并行试几版
 
@@ -52,7 +49,7 @@ meta:
 /arena take my prompt to the arena verbatim. i want to compare their proposals with yours.
 ```
 
-[`/arena`](../skills/arena/SKILL.md) 是更底层的通用工具。N 个子代理拿着同一份设计或代码任务说明并行去做，各自写进自己的 worktree（同一个仓库另外检出的一份独立工作目录）或目录。一个只读的裁判按评分标准给每个候选打分。只要你的配置允许，这个裁判会来自另一个模型族。协调者把每个候选从头读到尾，选一个作为基底，把落选候选里最好的想法嫁接进来，再验证结果。
+[`/arena`](../skills/arena/SKILL.md) 是更底层的通用工具。N 个子代理拿着同一份设计或代码任务说明并行去做，各自写进自己的 worktree（同一个仓库另外检出的一份独立工作目录）或目录。一个只读的裁判按评分标准给每个候选打分。裁判会来自另一个模型供应商。如果没有其他模型供应商可用，协调者会跳过裁判，自己选出基底。协调者把每个候选从头读到尾，选一个作为基底，把落选候选里最好的想法嫁接进来，再验证结果。
 
 ```mermaid
 flowchart LR
@@ -90,7 +87,7 @@ flowchart LR
 /interrogate the whole branch, but skeptically. no nitpicks unless it's an actual bug or regression.
 ```
 
-[`/interrogate`](../skills/interrogate/SKILL.md) 把同一份 diff、意图说明和评分标准，发给来自不同模型族的评审者。要的就是模型各不相同。不同模型的盲区不同，所以两个模型各自独立提出的同一个 finding（评审发现的问题），是很可靠的信号。主审把所有意见分成 `Act on`、`Consider`、`Noted` 和 `Dismissed` 四类，每驳回一条都写明理由，而且不会自动改动任何东西。
+[`/interrogate`](../skills/interrogate/SKILL.md) 把改动和意图交给配置的模型，让它们对真实代码运行检查，设法找出问题。不同的对手会发现不同故障。只有重跑命令能证明某个 finding 会破坏预期时，它才会保留。报告会列出所有验证过的 finding 和发现它的对手，再列出各个对手放弃的 finding 及原因；它不会自动修改任何内容。
 
 驳回的那些也要读。主审的定位是务实的资深工程师，不是神谕。你可以推翻它。
 
@@ -110,7 +107,7 @@ flowchart LR
 /poteto-mode we need rate limiting for external webhooks. /architect it first, and answer open questions with prototypes. let me review before proceeding.
 ```
 
-别把评审者花在一份抽象计划上。`/interrogate` 该对着一份 diff。对着还没有代码的计划做对抗审查，评审者会编出永远不会发生的理论风险和边角情况。先用原型把问题定下来，再审已经做出来的东西。
+别把对手花在抽象计划上。`/interrogate` 会丢弃运行无法证明的 finding，所以没有代码的计划几乎没什么可让它们攻破。先用原型把问题定下来，再审已经做出来的东西。
 
 ## 共享代码先写 README
 
@@ -130,7 +127,7 @@ pstack 故意没有规划 skill。真要一份写出来的计划，等设计定�
 /poteto-mode turn this design into a plan. small verifiable PRs, each with its own verification steps.
 ```
 
-[Multi-phase plan playbook](../skills/poteto-mode/playbooks/multi-phase-plan.md) 先用原型把还没定的问题定下来，再按 PR 一节一节写，每一节都以证明这次改动能用收尾。测试套件通过，单独不算这份证明。计划就是交付物。这个 playbook 不实现它，并会点名下一步该跑哪个执行 playbook。
+[Multi-phase plan playbook](../skills/poteto-mode/playbooks/multi-phase-plan.md) 先用原型把还没定的问题定下来，再按 PR 一节一节写，每一节都以证明这次改动能用收尾。测试套件通过，单独不算这份证明。计划就是交付物。这个 playbook 不实现它，只有你说开始后才会执行。
 
 做迁移时，把门槛写进提示词：
 
@@ -145,7 +142,7 @@ pstack 故意没有规划 skill。真要一份写出来的计划，等设计定�
 你可能会想，是不是每次改动都要走这些。不用。大多数改动一样都用不上。大致可以这样分级：
 
 - 改动小、已经做完，但你心里没底，只用 `/interrogate` 就够了。
-- 改动跨过函数边界，或者改变了职责归属，就值得用 `/architect`，它会顺带用上 `/arena`。
+- 改动跨过函数边界，或者改变了职责归属，就值得用 `/architect`；设计规模大或有争议时，它会用上 `/arena`。
 - 单独一个决定，比如命名、格式或某个算法，如果几份各自独立的尝试会有帮助，就直接用 `/arena`。
 - 覆盖矩阵、一组并行检查，或者已经声明好各个 arm 的 race，用 `/swarm`。
 - 一个还能靠跑起来的东西回答的问题，比如布局、耗时或做法，就做原型，不要争论。
