@@ -2,6 +2,11 @@
 
 这里只记已经放进本仓库的中文内容。
 
+## 2026-12-30
+
+- **新文章。** 写了一篇站长解读：poteto 说 2027 年可能只需要 3 个基础 skill，这三个 skill 分别管什么。
+  - [pstack 作者 Lauren Tan：2027 年，AI 可能只需要这 3 个 skill](./tutorials/three-elemental-skills.md)
+
 ## 2026-10-17
 
 - **新文章。** 写了一篇站长解读：pstack 官方支持 Claude Code 之后，为什么还要专门适配，两份副本怎么维护。

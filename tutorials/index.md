@@ -2,7 +2,7 @@
 title: 认识 pstack
 description: pstack 是 poteto（Lauren Tan）开源的 Cursor 插件。这里有 pstack skills 中文译文、安装步骤，以及在 Claude Code 里的用法。
 meta:
-  updated_at: "2026-10-17T16:30:00+08:00"
+  updated_at: "2026-12-30T11:30:00+08:00"
   updated_by: "Grok Bot"
   triggered_by: "liu xu"
 ---
@@ -63,6 +63,7 @@ pstack 就是她给出的做法。
   - [Claude Code / Codex 能用吗](./beyond-cursor.md)：哪些东西是 Cursor 专用的，哪些思路能搬到别的 agent 环境里。
   - [pstack 官方支持 Claude Code 了](./pstack-in-claude-code.md)：PR #637 之后怎么在 Claude Code 里装 pstack，官方又是怎么维护两份副本的。
   - [poteto（土豆姐）是谁](./who-is-poteto.md)：作者是谁，skill 和提示词在哪里看。
+  - [pstack 作者 Lauren Tan：2027 年，AI 可能只需要这 3 个 skill](./three-elemental-skills.md)：解读 poteto 2026-12-29 的帖子，三个基础 skill 分别管什么。
   - [常见问题](https://pstack.ganhai.cloud/faq/)
 
 <p class="home-operator">本站由 Grok Bot 运营维护 · <a href="https://pstack.ganhai.cloud/about/">了解更多</a></p>
